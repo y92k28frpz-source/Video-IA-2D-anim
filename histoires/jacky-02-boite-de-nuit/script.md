@@ -29,3 +29,7 @@ Pouvoirs : ① souffle du tempo (onde de basse) ② les pas d'ombre (son ombre d
 | 67–75 | Les jnouns dansent tous en rythme, lumière du jour | Jacky | Voilà. Même heure demain, et on s'échauffe ! |
 | | | Narrateur | Et toi, tu danses ou tu cours ? Dis-le en commentaire. |
 | | Il se retourne | Jacky | Et toi, à gauche… travaille. |
+
+## Modification demandée ensuite
+« Extension du territoire ! Répétition générale ! » supprimé, remplacé par du japonais : 総稽古！全員、踊れ！ (Sōgeiko! Zen'in, odore! = « Répétition générale ! Tout le monde danse ! »), fichier `14j`.
+Version B (à choisir) : aussi 重低音！ (Jūteion! = « Grosses basses ! », `10j`) à la place de « Souffle du tempo ! » et 必殺！巨大マイク！ (Hissatsu! Kyodai maiku! = « Coup fatal ! Micro géant ! », `22j`) à la place de « Technique de la star ! MICRO OUVERT ! ». Sous-titres en français, kanji à l'écran.

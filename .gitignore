@@ -2,3 +2,5 @@ node_modules/
 build/
 histoires/*/build/
 __pycache__/
+histoires/jacky-01-hammam-minuit/voix/h10.wav
+histoires/_mini/

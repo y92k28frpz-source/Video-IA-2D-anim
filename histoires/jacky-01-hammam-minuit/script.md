@@ -1,8 +1,8 @@
 # Jacky Lune, ép. 01 : Le hammam de minuit (75 s)
 Copie conforme de `hadj-02-hammam-minuit` : seul le héros change (voix, répliques, chapeau à la place de la chachiya, pied de micro à la place de la canne). Planches côte à côte : `outils/cote_a_cote.sh`.
-État : images comparées et corrigées. **Répliques PROPOSÉES, à valider avant de générer les voix.** `pistes.json`, `son.py`, `sous_titres.py`, `miniature.js` sont encore ceux du Hadj.
+État : répliques validées, voix générées (`voix/`), `pistes.json`, `sous_titres.py`, `miniature.png` à jour. `voix/h10.wav` contient le cri fourni par l'utilisateur : non enregistré dans ce dépôt public (le refaire avec son extrait).
 
-| | Temps | Réplique proposée |
+| | Temps | Réplique |
 |---|---|---|
 | h1 | 3,16 | Plus fort ! Tu masses comme une crevette ! |
 | h2 | 9,36 | Personne ! Pas de fans, pas de photos ! La belle vie ! |

@@ -1,6 +1,7 @@
 // =====================================================================
 //  CHEB HASNI PRIME : héros dessin animé, raï d'Oran, début des années 90 : cheveux courts coiffés, fine moustache. Même corps, mains, visage animé et bouche que le hadj (zeyro5).
 //  const h = await hasni(W, P, { tenue: 'oran' }) ; h.pose(t, pose, { vent }) ; h.marche(t, k) (mains dans les poches) ; h.vM vitesse ; h.forme(q, t, {…}) pouvoirs
+//  Voix : Chamsou, ElevenLabs dbXZnF5pfQqN00XGwlRF, vitesse 1.08, langue « libre », mots oranais écrits en arabe (voir histoires/_perso-hasni/voix-essais/texte.txt)
 //  Une tenue par pays ou par légende : ajouter une entrée dans TENUES_HASNI. Pas d'arme : placeCanne ne fait rien (gardé pour les scènes du hadj).
 // =====================================================================
 import * as Z from './zk3d.js'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'; import { zeyro5 } from './zk3d_zeyro5.js'; import { etat6 } from './zk3d_jeu6.js'; import { V, Tube, tube, toile, hasard, mel, cl, dx } from './zk3d_peint.js';

@@ -4,3 +4,4 @@ Essais de voix (modèle eleven_v4, langue « libre », vitesse 1.08). Écrire le
 2 Achraf NVRXBDmA6I8ZAldiUWuB
 3 Chamsou dbXZnF5pfQqN00XGwlRF
 4 Amin wZ6E1XvJnMjmRvpvp2vY
+CHOIX : 3 Chamsou

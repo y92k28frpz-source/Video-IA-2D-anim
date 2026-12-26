@@ -12,6 +12,8 @@ REGLES = [('eau', 'ô'), ('oin', 'ou in'), ('ien(?![n])', 'i in'), ('aill', 'a i
           ('(an|am|en|em)(?![aeiouyéèêhnm])', 'an'), ('(on|om)(?![aeiouyéèêhnm])', 'on'), ('(in|im|un|um|yn)(?![aeiouyéèêhnm])', 'in'), ('œu|eu', 'eu'), ('ch|sh', 'ch'), ('gn', 'n'), ('ph', 'f'), ('qu|q', 'c'), ('gu(?=[eiyéè])', 'c'), ('g(?=[eiyéè])', 'j'), ('c(?=[eiyéè])|ç', 's'), ('(?<=[aeiouyéè])s(?=[aeiouyéè])', 'z'),
           ('(er|ez)$', 'é'), ('(?<=[a-zéèà]{2})es$', ''), ('(?<=[a-zéèà]{2})e$', ''), ('(?<=[a-zéèàù])[tdsxpz]+$', ''), ('e(?=([bcdfglmnprst])\\1|[lrcstx][bcdfglmnpqrstv]|[lrcf]$)', 'è'), ('à|â', 'a'), ('é', 'é'), ('i|î|y', 'i'), ('u|û|ù', 'u'), ('o', 'o'), ('e', 'e'), ('a', 'a'), ('h', ''), ('x', 'c s'), ('w', 'ou'), ('k', 'c'), ('([bcdfglmnprstv])\\1', None), ('[bcdfgjlmnprstvz]', None)]
 FORME = {'a': 'a', 'è': 'E', 'é': 'e', 'i': 'i', 'o': 'O', 'ô': 'o', 'ou': 'w', 'u': 'u', 'e': '@', 'eu': '@', 'an': 'A', 'on': 'o', 'in': 'E', 'm': 'm', 'b': 'm', 'p': 'm', 'f': 'f', 'v': 'f', 's': 's', 'z': 's', 'ch': 'j', 'j': 'j', 't': 't', 'd': 't', 'n': 't', 'l': 'l', 'c': 'k', 'g': 'k', 'r': 'r'}
+# arabe (mots de darja écrits en arabe pour l'accent) : une lettre → un son
+REGLES += [('[اأإآىةء]', 'a'), ('و', 'ou'), ('ي', 'i'), ('[بم]', 'm'), ('ف', 'f'), ('[سصزظذث]', 's'), ('[شج]', 'ch'), ('[تطدضن]', 't'), ('ل', 'l'), ('[رغ]', 'r'), ('[خقكح]', 'c'), ('[هع]', '')]
 def sons(mot, T):      # mot + [(début, fin)] par lettre → [(son, début, fin)]
     if mot in MOTS: S = MOTS[mot].split(); a, b = T[0][0], T[-1][1]; p = [1. if s in 'mbptdlcrgj' else 1.5 for s in S]; q = np.concatenate([[0], np.cumsum(p)]) / sum(p); return [(s, a + (b - a) * q[i], a + (b - a) * q[i + 1]) for i, s in enumerate(S)]
     i, out = 0, []

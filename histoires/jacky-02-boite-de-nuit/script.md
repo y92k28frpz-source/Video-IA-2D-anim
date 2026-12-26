@@ -1,4 +1,4 @@
-# Jacky Lune, ép. 02 : La boîte de nuit des jnouns (75 s) : SCRIPT À VALIDER
+# Jacky Lune, ép. 02 : La boîte de nuit des jnouns (75 s) : texte VALIDÉ, voix générées (`voix/`, `pistes.json`), scène à faire
 Règle du lieu : « celui qui danse mal ne ressort jamais ». Objet auquel Jacky tient : son gant à paillettes. Arme : pied de micro.
 Pouvoirs : ① souffle du tempo (onde de basse) ② les pas d'ombre (son ombre danse et se bat à sa place) ③ extension du territoire « Répétition générale ». Final : MICRO GÉANT.
 

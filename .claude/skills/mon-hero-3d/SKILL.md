@@ -71,4 +71,4 @@ Règles : héros **jamais** effrayé, nonchalant ; narrateur excité qui le vant
 2. Dès que quelques morceaux sont prêts, regarder les mouvements.
 3. `python3 outils/assembler.py histoires/X Nom-De-La-Video`, regarder `build/controle.png` et chaque instant signalé.
 4. Miniature : plan `MI` de la scène + `miniature.js` (titre en deux lignes, ticket « NOM ★ ÉP. 02 »).
-5. Envoyer la vidéo 1080p, la miniature, une description très courte : une seule phrase + 5 hashtags.
+5. Envoyer la vidéo 1080p, la miniature, une description très courte : une ligne + 5 hashtags, modèle voulu par la personne : « Hasni dans la cage 🥊🔥 Ép. 1 » puis « #oran #algerie #animation » + 2 hashtags connus liés au sujet de l'épisode.

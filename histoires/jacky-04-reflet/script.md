@@ -1,4 +1,4 @@
-# Jacky Lune, épisode 4 : « Le reflet en retard » (validé, environ 65 s)
+# Jacky Lune, épisode 3 : « Le reflet en retard » (validé, environ 65 s)
 
 Lieu : un vieux salon de coiffure, la nuit. Un seul grand miroir, des néons qui clignotent.
 La règle : si ton reflet bouge en retard, ne lui tourne pas le dos, sinon il prend ta place.

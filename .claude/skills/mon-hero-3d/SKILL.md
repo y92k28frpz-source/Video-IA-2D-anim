@@ -51,6 +51,7 @@ Règles : héros **jamais** effrayé, nonchalant ; narrateur excité qui le vant
 - L'Hadj : `tBRg3CVXzLEo4QScAJVD` (réservée à L'Hadj : choisir une autre voix pour un autre héros, faire écouter 3 ou 4 essais). Jnouns : `vfaqCOvlrKi4Zp7C2IAm`.
 - Ces voix viennent de la bibliothèque ElevenLabs : chacun les ajoute à son compte (un abonnement payant peut être exigé).
 - Deux essais par réplique, `python3 outils/mots.py *.wav`, garder le mieux prononcé ; remplacer un mot que la voix déforme.
+- Cheb Hasni Prime : son « Harsseh ! Harsseh ! » est toujours l'enregistrement choisi par la personne, voir `voix-hasni/LIRE.md`.
 - Copier les gagnants dans `voix/`, rassembler les `.json` du héros et des monstres dans `pistes.json` = {nom: piste}.
 
 ## 4. La scène

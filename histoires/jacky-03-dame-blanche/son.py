@@ -78,7 +78,7 @@ def temps_(a, b, g=.5): [pose(boum(58, .20, 16), k * BT, g) for k in range(int(n
 def pieds_(a, b, g=.3): [pose(br(.10, 200, 2600) * np.exp(-u(.10) * 38) + .6 * boum(120, .10, 34), k * BT + d, g) for k in range(int(np.ceil(a / BT)), int(b / BT)) for d in (0, .02, .045)]
 def grillons(a, b, g=.05): [pose(np.sin(2 * np.pi * 4300 * u(.05)) * np.sin(np.pi * u(.05) / .05), x + d, g) for x in np.arange(a, b, .55) for d in (0, .07, .14)]
 def ricane(a, g=.2): pose(voix('r3', .1, 1.4, .3), a, g)
-for c in (1.5, 4.4, 8.1, 11.4, 16.05, 17.75, 21.5, 25.55, 32.55, 35.45, 40.2, 43.05, 48.95, 53.7, 57.3, 62.35): fouet(c, .28)
+for c in (1.5, 4.4, 8.1, 11.4, 16.05, 17.75, 21.5, 25.55, 32.55, 35.45, 40.2, 43.05, 48.95, 62.38): fouet(c, .28)
 def crisse(a, d=.5, g=.2): x = u(d); w = 2 * np.pi * np.cumsum(980 + 160 * np.sin(2 * np.pi * 5 * x) - 260 * x / d) / R; pose((np.sin(w) + .6 * np.sin(1.51 * w) + .4 * np.sin(2.03 * w) + .8 * br(d, 900, 5000)[:len(x)]) * np.minimum(1, x / .04) * np.minimum(1, (d - x) / .10), a, g)
 def grince(a, d=.9, g=.14): x = u(d); m = x / d; w = 2 * np.pi * np.cumsum(260 + 240 * m + 60 * np.sin(2 * np.pi * 4 * x)) / R; pose(rev(np.sign(np.sin(w)) * (.5 + .5 * np.sin(2 * np.pi * (18 + 14 * m) * x)) * np.sin(np.pi * m) ** .5 * .5, 1.2, .3), a, g)
 def souffle(a, d=1.2, g=.18): x = u(d); m = x / d; pose(rev(br(d, 500, 3200)[:len(x)] * np.sin(np.pi * m) ** 2 * (.7 + .3 * np.sin(2 * np.pi * 7 * x)), 1.4, .4), a, g)
@@ -115,12 +115,11 @@ H('18j', 44.60, 1.5, 11); cogne(44.7, 36, 1.2); eclairs(44.5, 46.4, 14, .2); aur
 pose(tek(1300), 46.74, .9)
 pose(br(.03, 1500, 9000), 46.94, 1.3); frappe(46.95, 32, 3.0); pose(boum(26, 1.4, 2.6), 46.95, 2.); pose(gong(38, .9), 46.96, .6); pose(boum(56, .5, 7), 47.12, 1.1)
 cogne(47.50, 34, 1.7); pschit(47.5, 1.3, .45); pose(rev(voix('r1', .1, 1.1, .3), 1., .3), 47.55, .42); x_ = u(1.35); pose(np.sin(2 * np.pi * np.cumsum(1500 - 950 * (x_ / 1.35) ** 1.5) / R) * np.sin(np.pi * x_ / 1.35) ** .6, 47.65, .09); N_('19n', 47.90, 1.35); ambiance(47.5, 48.95, dehors)
-ambiance(48.95, 57.3, nuit); cogne(49.55, 48, 1.3); debris(49.6, 5, .25); glisse(49.6, .08)
+ambiance(48.95, 53.69, nuit); cogne(49.55, 48, 1.3); debris(49.6, 5, .25); glisse(49.6, .08)
 # --- LA VIEILLE DAME
-N_('20n', 50.30, 1.2); grince(50.45, 1.1, .11); H('21h', 51.90, 1.35); dire(voix('22v'), 53.80, 1.35, 14); coup_(55.62, .3); souffle(56.3, 1., .10)
-# --- LA PHOTO
-N_('23n', 57.35, 1.25); ambiance(57.3, 60.8, lambda d: .5 * nuit(d)); frotte(57.6, 57.95, .16, .16); [battement(a, .75) for a in (58.6, 59.3)]; coup_(59.98, .9)
-H('24h', 60.90, 1.4); ambiance(60.8, 64.78, nuit)
+N_('20n', 50.30, 1.2); grince(50.45, 1.1, .11); H('21h', 51.90, 1.35); 
+# --- LA QUESTION
+ambiance(62.37, 64.78, nuit)
 N_('25n', 62.40, 1.25); souffle(63.9, .9, .10)
 pose(br(.03, 1500, 9000), 64.94, 1.2); cogne(64.94, 32, 2.6); hurle('r1', 64.95, .5, .6, .15); pose(sum(gong(m, .6) for m in (86, 87, 93)), 64.94, .12)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)

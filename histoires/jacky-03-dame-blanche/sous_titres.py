@@ -20,9 +20,7 @@ T = [('n', .10, 1.00, BAS, '*Trois heures*/du matin.'), ('n', 1.02, 2.05, BAS, '
  ('p', 44.60, 45.38, BAS, '*Coup fatal* !'), ('p', 45.40, 46.44, BAS, '{\\fs112}*AIRBAG GÉANT !!!*'),
  ('n', 47.90, 50.10, BAS, 'Il l’a envoyée jusque/*devant chez elle* !'), ('n', 50.30, 51.78, BAS, 'Une *vieille dame*/ouvre la porte.'),
  ('p', 51.90, 52.45, 1660, '*Bonsoir*.'), ('p', 52.47, 53.66, 1660, 'Je vous ramène/*votre fille*.'),
- ('p', 53.80, 55.76, 1660, 'Ma fille est *morte*/il y a trente ans.'), ('p', 55.78, 57.28, 1660, 'Avec *l’homme*/qui conduisait.'),
- ('n', 57.35, 59.25, 1660, 'Elle lui montre la *photo*/du conducteur.'), ('n', 59.27, 60.02, 1660, 'Et sur la photo…'), ('n', 60.04, 60.82, 1660, 'c’est *Jacky* !'),
- ('p', 60.90, 62.32, BAS, 'J’étais déjà/*bien habillé*.'), ('n', 62.40, 63.68, BAS, 'Et toi, tu l’aurais/*fait monter* ?'), ('n', 63.70, 64.80, BAS, 'Dis-le *en commentaire*.')]
+ ('n', 62.40, 63.68, BAS, 'Et toi, tu l’aurais/*fait monter* ?'), ('n', 63.70, 64.80, BAS, 'Dis-le *en commentaire*.')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):

@@ -16,6 +16,7 @@ T = [('n', .15, .62, BAS, '*Minuit*.'), ('n', .64, 2.34, BAS, 'Jacky se regarde/
  ('n', 40.05, 41.00, BAS, 'Il remet *son chapeau*,'), ('n', 41.02, 42.10, BAS, 'et il rentre *chez lui*.'), ('n', 42.20, 42.54, 1660, '*Attends*.'), ('n', 42.56, 44.05, 1660, 'Regarde *la lune*/sur son chapeau.'), ('n', 44.07, 45.35, 1660, 'Elle est du/*mauvais côté* !'),
  ('n', 45.45, 47.30, BAS, 'Le vrai Jacky est resté/*dans le miroir* !'), ('p', 47.40, 48.20, 1660, 'C’est *pas grave*.'), ('p', 48.22, 49.70, 1660, 'Ici, la lumière est/*meilleure*.'),
  ('n', 49.80, 51.55, 1660, 'Et toi, ton reflet,/il est *à l’heure* ?'), ('n', 51.57, 52.60, 1660, 'Dis-le *en commentaire*.')]
+T += [('n', 60.05, 61.28, BAS, 'Le reflet veut/le *frapper* !'), ('n', 61.30, 62.90, BAS, 'Mais Jacky esquive/*en dansant* !'), ('p', 64.05, 65.05, 1660, '{\\fs112}*HII-HII !*'), ('p', 65.4, 66.35, 1660, 'Trop *lent*.')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):

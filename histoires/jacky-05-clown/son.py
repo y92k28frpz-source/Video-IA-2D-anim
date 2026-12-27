@@ -104,6 +104,14 @@ dire(voix('00c'), 17.25, 1.35, 14); [battement(a, .7) for a in (17.3, 18.3, 19.2
 # --- TU VEUX JOUER
 pose(br(.03, 1500, 9000), 21.20, 1.1); cogne(21.20, 34, 2.4); hurle('r1', 21.22, .34); pose(sum(gong(m, .9) for m in (86, 87, 93)), 21.20, .10); dire(voix('07c'), 21.28, 1.6, 12); ambiance(21.2, 31.7, foire_)
 H('08h', 22.85, 1.4, 15); goutte(22.72, .12)
+def onde(a, g=.3, d=.9): x = u(d); m = x / d; pose(rev(np.sin(2 * np.pi * np.cumsum(900 - 500 * m + 60 * np.sin(2 * np.pi * 8 * x)) / R) * np.sin(np.pi * m) ** .5 * np.exp(-x * 2) + .3 * br(d, 1500, 8000)[:len(x)] * np.exp(-x * 8), 1.2, .4), a, g)      # la vitre qui ondule comme de l'eau
+def couine(a, d=.3, g=.14, f0=900, f1=1500): x = u(d); m = x / d; pose((np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * m + 50 * np.sin(2 * np.pi * 31 * x)) / R)) * np.sin(np.pi * m) ** .7, a, g)
+def pas_(a, g=.28): pose(boum(150, .08, 40), a, g); pose(br(.06, 1500, 7000) * np.exp(-u(.06) * 60), a, g * .6)
+# --- L'ESQUIVE (temps de scène 60 et plus)
+N_('e1n', 60.05, 1.3); [(fouet(a, .8, .26), fouet(a + .03, .4, .2)) for a in (60.42, 60.94)]; fouet(60.32, .3, .3); ambiance(60.0, 66.9, foire_)
+[couine(a, .28, .09, 700, 1100) for a in (61.45, 61.85, 62.3)]; [fouet(a, .5, .22) for a in (61.52, 61.75, 61.96, 62.18, 62.4, 62.62)]; [pas_(a, .22) for a in np.arange(61.4, 62.9, .28)]
+[fouet(a, .55, .22) for a in (63.0, 63.14, 63.28, 63.42)]; pose(tek(1200), 63.56, .5); ding(63.58, .22); onde(63.56, .12)
+pose(rev(voix('crj'), 1.1, .22), 64.05, 1.05); pose(boum(52, .5, 8), 64.05, .8); H('e5h', 65.4, 1.45, 15)
 # --- LES BRAS, LE NOEUD
 N_('09n', 24.30, 1.25); etire_(24.25, 1.2, .26, 180, 700); hurle('r1', 24.4, .16); [fouet(a, .45, .3) for a in (25.75, 26.0, 26.25)]; pose(boum(66, .4, 9), 26.4, 1.0); etire_(26.3, .4, .18, 500, 350)
 H('10j', 27.25, 1.5, 12); cogne(27.3, 40, 1.0); eclairs(27.15, 28.4, 12, .18); aura_(27.15, 28.45, .11)

@@ -16,6 +16,7 @@ T = [('n', .15, .66, BAS, '*Minuit*.'), ('n', .68, 2.56, BAS, 'Jacky traverse un
  ('n', 41.0, 42.06, BAS, 'Le ballon *éclate* !'), ('n', 42.08, 43.80, BAS, 'Et c’est *le clown*/qui s’envole !'),
  ('p', 44.75, 45.30, 1660, '*Bonsoir*.'), ('p', 45.32, 47.12, 1660, 'Je vous ramène le clown/pour *l’anniversaire*.'), ('n', 47.20, 49.40, BAS, 'Et maintenant, c’est lui/qui a *peur* !'),
  ('n', 50.0, 51.45, BAS, 'Et toi, tu l’aurais *pris*,/le ballon ?'), ('n', 51.47, 52.60, BAS, 'Dis-le *en commentaire*.')]
+T += [('n', 60.05, 61.28, BAS, 'Le clown veut/le *frapper* !'), ('n', 61.30, 62.90, BAS, 'Mais Jacky esquive/*en dansant* !'), ('p', 64.05, 65.05, 1660, '{\\fs112}*HII-HII !*'), ('p', 65.4, 66.75, 1660, 'Encore *raté*.')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):

@@ -91,6 +91,8 @@ club(40.0, 42.0, .8, (('rhodes', .9),)); sting(42.2, 118); tapis(42.2, 3.1, (62,
 sting(45.42, 122); N('choeur', 45.4, 1.8, (50, 51, 57), 98); pouls(45.6, 47.2, .23, 90)
 [N('harpe', 47.4 + k * .28, 1., n_, 80) for k, n_ in enumerate((62, 69, 74, 77, 74, 69, 62, 69))]; N('cordes', 47.4, 2.2, (62, 65, 69), 58)
 boite(49.8, 52.6, .36, 66, ('vibra',)); tapis(49.8, 2.8, (62, 63, 68), 74); [N('trem', 51.4 + k * .3, .3, (73 + k, 74 + k), 78 + 8 * k) for k in range(4)]; sting(52.75, 127); N('choeur', 52.75, .8, (62, 63, 69), 114)
+# l'esquive : funk à 118, tout s'arrête pour le cri
+sting(60.0, 100); club(60.1, 62.9, 1.); [B(62.95 + k * .07, (SN, T1, T2)[k % 3], 70 + 5 * k) for k in range(9)]; N('harpe', 63.56, .8, (86, 90, 93), 96); N('hit', 64.05, .4, (50, 62, 66), 118); B(64.05, (KICK, CR), 112); PIZ(65.35, .15); N('trem', 66.1, .3, (74, 75), 84)
 # ---- rendu piste par piste
 d = tempfile.mkdtemp(); n = int(FIN * R)
 def rend(k):
@@ -105,9 +107,9 @@ from concurrent.futures import ThreadPoolExecutor
 P = dict(zip(E, ThreadPoolExecutor(4).map(rend, E))); X = np.zeros((n, 2))
 for k, x in P.items(): a = np.abs(x).max(1); X += x * (G[k] * .16 / (np.sqrt(np.mean(x[a > .02] ** 2)) + 1e-9) * .35 if (a > .02).any() else 0)
 t = np.arange(n) / R
-for a, b in ((14.60, 15.93), (34.86, 35.28), (35.70, 35.88), (52.62, 52.74)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
+for a, b in ((14.60, 15.93), (34.86, 35.28), (35.70, 35.88), (52.62, 52.74), (63.72, 64.03)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
 # niveau : régulier d'une scène à l'autre, puis baissé sous les voix
-NIV = [(0, .12), (3.9, .09), (5.3, .11), (8.6, .12), (10.3, .08), (11.8, .12), (14.5, .10), (15.9, .17), (17.7, .08), (19.4, .13), (22.9, .08), (24.2, .13), (25.5, .15), (28.3, .14), (29, .14), (31, .08), (33.2, .13), (35.3, .16), (36.6, .14), (39.9, .12), (42.2, .12), (45.4, .13), (47.2, .08), (49.7, .10), (52.6, .12), (52.8, .17), (54, .12)]
+NIV = sorted([(60, .13), (60.2, .15), (62.9, .15), (63.6, .10), (65.2, .08), (66.1, .10), (0, .12), (3.9, .09), (5.3, .11), (8.6, .12), (10.3, .08), (11.8, .12), (14.5, .10), (15.9, .17), (17.7, .08), (19.4, .13), (22.9, .08), (24.2, .13), (25.5, .15), (28.3, .14), (29, .14), (31, .08), (33.2, .13), (35.3, .16), (36.6, .14), (39.9, .12), (42.2, .12), (45.4, .13), (47.2, .08), (49.7, .10), (52.6, .12), (52.8, .17), (54, .12)], key=lambda q: vers(q[0]))
 niv = np.interp(t, [vers(a) for a, _ in NIV], [b for _, b in NIV])
 def rms(x, s): m = int(s * R); c = np.cumsum(np.r_[0, (x ** 2).mean(1)]); i = np.arange(n); a, b = np.maximum(0, i - m // 2), np.minimum(n, i + m // 2); return np.sqrt((c[b] - c[a]) / (b - a) + 1e-10)
 X *= (niv / np.maximum(rms(X, 2.4), .012))[:, None]; X = np.tanh(X * 1.6) / 1.6

@@ -1,35 +1,50 @@
-# Jacky Lune, ÉPISODE 1 (le hammam était un essai ; le dossier garde son nom « jacky-02 ») : La boîte de nuit des jnouns
-Règle du lieu : « celui qui danse mal ne ressort jamais ». Objet auquel Jacky tient : son gant à paillettes. Arme : pied de micro.
-Pouvoirs : ① souffle du tempo (onde de basse) ② les pas d'ombre (son ombre danse et se bat à sa place) ③ extension du territoire « Répétition générale ». Final : MICRO GÉANT.
+# Jacky Lune, ÉPISODE 1 (le dossier garde son nom « jacky-02 ») : La boîte de nuit des jnouns, version 2
+Version 2, réécrite pour être comprise du premier coup : histoire dans l'ordre, règle montrée à l'image (mauvais danseur mis en cage), chaque action expliquée.
+Règle du lieu : « si tu danses mal, tu restes enfermé pour toujours ». Objet auquel Jacky tient : son gant à paillettes. Arme : pied de micro.
+Pouvoirs, criés en japonais : 重低音 (grosses basses), l'ombre qui se bat à sa place, 総稽古 (répétition générale). Final : 必殺！巨大マイク (micro géant).
 
-| Temps | Image | Qui | Texte |
-|---|---|---|---|
-| 0–5 | Cent jnouns immobiles sur la piste, Jacky au milieu | Narrateur | Ce mec est entré dans une boîte de jnouns, et il a critiqué la musique. |
-| | Gros plan, blasé | Jacky | C'est ça, votre ambiance ? On dirait un mariage sans gâteau ! |
-| 5–12 | Escalier sous un vieux cinéma fermé | Narrateur | Sous ce cinéma, il y a une boîte. Elle ouvre à trois heures. Celui qui danse mal ne ressort jamais. |
-| | Il donne sa veste… à personne | Jacky | Entrée gratuite ? Franchement, j'adore. |
-| 12–24 | Miroir : aucun danseur n'a de reflet | Narrateur | Frérot… regarde le miroir. |
-| | Il se recoiffe dedans | Jacky | Parfait. Y a que moi dedans. |
-| | Le barman sourit, trop de dents | Barman | Tu bois quelque chose… de chaud ? |
-| | Le verre fume rouge | Jacky | Un jus d'orange. Et souris moins, tu fais peur à la paille. |
-| | Sursaut : les lumières se coupent, tous tournent la tête | | |
-| 24–42 | Ils foncent sur lui | Narrateur | Toute la piste lui saute dessus ! |
-| | Il tape le micro au sol | Jacky | Souffle du tempo ! |
-| | L'onde les fait danser malgré eux | Narrateur | Il les oblige à danser, le mec ! |
-| | Son ombre se lève | Jacky | Vas-y toi, je suis fatigué. |
-| | | Narrateur | Il envoie son ombre se battre à sa place ! |
-| | Mains jointes | Jacky | Extension du territoire ! Répétition générale ! |
-| | Salle de danse blanche, jnouns en rang | Narrateur | Il leur apprend la chorégraphie ! Et y en a un qui part à gauche ! |
-| 42–59 | Le patron DJ, tête en enceintes, sort du mur | Patron | QUI A COUPÉ MON SON ? |
-| | | Jacky | C'était du son, ça ? |
-| | Le patron crache un jus rouge sur le gant | Narrateur | Oh le bâtard… il a taché son gant. |
-| | Zoom, cheveux qui se lèvent, silence | Jacky | Mon gant. Il est lavé à la main. |
-| 59–67 | Le micro grandit jusqu'au plafond | Jacky | Technique de la star ! MICRO OUVEEEERT !!! |
-| | Image manga, patron encastré dans la boule à facettes | Narrateur | Il l'a transformé en boule disco ! |
-| 67–75 | Les jnouns dansent tous en rythme, lumière du jour | Jacky | Voilà. Même heure demain, et on s'échauffe ! |
-| | | Narrateur | Et toi, tu danses ou tu cours ? Dis-le en commentaire. |
-| | Il se retourne | Jacky | Et toi, à gauche… travaille. |
-
-## Modification demandée ensuite
-« Extension du territoire ! Répétition générale ! » supprimé, remplacé par du japonais : 総稽古！全員、踊れ！ (Sōgeiko! Zen'in, odore! = « Répétition générale ! Tout le monde danse ! »), fichier `14j`.
-Version B (à choisir) : aussi 重低音！ (Jūteion! = « Grosses basses ! », `10j`) à la place de « Souffle du tempo ! » et 必殺！巨大マイク！ (Hissatsu! Kyodai maiku! = « Coup fatal ! Micro géant ! », `22j`) à la place de « Technique de la star ! MICRO OUVERT ! ». Sous-titres en français, kanji à l'écran.
+| Temps | Qui | Texte |
+|---|---|---|
+| 0.1 | Narrateur | Ce soir, Jacky veut danser. |
+| 1.7 | Narrateur | Mais la seule boîte ouverte, |
+| 2.9 | Narrateur | c’est celle des jnouns. |
+| 4.0 | Narrateur | Et là-bas, si tu danses mal, |
+| 5.5 | Narrateur | tu restes enfermé pour toujours. |
+| 7.3 | Personnage | L’entrée est gratuite ? |
+| 8.5 | Personnage | J’y vais. |
+| 10.2 | Narrateur | Frérot, regarde le miroir. |
+| 11.6 | Narrateur | Les autres n’ont pas de reflet ! |
+| 13.2 | Personnage | Parfait. |
+| 13.7 | Personnage | Y a que moi dedans. |
+| 15.0 | Personnage | À toi de danser, humain. |
+| 16.7 | Personnage | Si tu rates, tu restes ici. |
+| 18.5 | Personnage | Moi ?! |
+| 19.0 | Personnage | C’est vous qui dansez mal ! |
+| 22.3 | Narrateur | Il les a vexés ! |
+| 23.4 | Narrateur | Toute la piste lui saute dessus ! |
+| 25.2 | Personnage | Grosses basses ! |
+| 26.5 | Narrateur | Il tape son micro par terre, |
+| 27.9 | Narrateur | et ça les oblige à danser ! |
+| 29.5 | Personnage | Vas-y, toi. |
+| 30.5 | Personnage | Moi, je suis fatigué. |
+| 32.0 | Narrateur | Il envoie son ombre se battre à sa place ! |
+| 35.8 | Personnage | Répétition générale ! |
+| 36.8 | Personnage | Tout le monde danse ! |
+| 37.8 | Narrateur | Maintenant, il leur donne un cours de danse ! |
+| 39.9 | Narrateur | Et y en a un qui part à gauche ! |
+| 42.8 | Personnage | Qui commande dans MA BOÎTE ? |
+| 44.5 | Narrateur | Ça, c’est le patron. |
+| 45.6 | Narrateur | Et il vient de salir |
+| 46.6 | Narrateur | le gant préféré de Jacky. |
+| 48.7 | Personnage | Mon gant. |
+| 49.3 | Personnage | Il est lavé à la main. |
+| 52.5 | Personnage | Coup fatal ! |
+| 53.2 | Personnage | MICRO GÉANT !!! |
+| 57.5 | Narrateur | Il l’a coincé dans la boule disco ! |
+| 60.0 | Personnage | Voilà. |
+| 60.6 | Personnage | Là, vous dansez bien. |
+| 61.9 | Personnage | Même heure demain ! |
+| 62.8 | Narrateur | Et toi, tu danses ou tu cours ? |
+| 64.2 | Narrateur | Dis-le en commentaire. |
+| 65.5 | Personnage | Et toi, à gauche… |
+| 66.6 | Personnage | travaille. |

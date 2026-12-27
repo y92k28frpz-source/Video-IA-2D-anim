@@ -8,7 +8,7 @@ L=[('h00',C,'laughing loudly, mocking'+A,'هَادِي هِيَّ la boxe تَا
 ('d02',D,'crying, begging, desperate',"Je t'en supplie, viens vite !",1.12),
 ('h04',C,'confident, unbothered'+A,"صَحَّة صَاحْبِي ! Bouge pas, j'arrive !",1.12),
 ('h05',C,'ordering, calling out loud'+A,"حبّسلي l'instru !",1.1),
-('h06',C,'shouting, outraged'+A,"هَرْسَة ! هَرْسَة !",1.1),
+('h06',C,'shouting, outraged, strong Algerian Oran accent',"HARSSEUH ! HARSSEUH !",1.1),
 ('s01',S,'shouting, boxing ring announcer, hyped, epic',"Mesdames et messieurs ! Dans le coin jaune, Doumbi ! Dans le coin rouge, Tank ! Que le combat commence !",1.15),
 ('d03',D,'screaming with relief and joy',"Hasniiiiii !",1.0),
 ('h07',C,'bored, nonchalant, looking around'+A,"Il est où, هَادَا المْقَوَّد ؟",1.1),

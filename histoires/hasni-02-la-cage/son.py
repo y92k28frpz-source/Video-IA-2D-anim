@@ -1,4 +1,4 @@
-# Son de Cheb Hasni Prime 02 (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son de Cheb Hasni Prime 01 (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])

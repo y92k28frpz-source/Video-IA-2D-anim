@@ -4,23 +4,18 @@ import sys, re
 from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
-T = [('n', .10, 1.00, BAS, '*Trois heures*/du matin.'), ('n', 1.02, 2.05, BAS, 'Jacky rentre chez lui.'), ('n', 2.07, 3.08, BAS, 'Et sur le bord/de la route,'), ('n', 3.10, 4.40, BAS, 'il y a une/*femme en blanc*.'),
- ('p', 4.45, 6.20, 1660, 'Vous pouvez me ramener/*chez moi* ?'), ('p', 6.30, 6.82, BAS, '*Monte*.'), ('p', 6.84, 8.07, BAS, 'Mais tu mouilles pas/*mes sièges*.'),
- ('n', 8.15, 9.58, BAS, 'Frérot, c’est/la *Dame blanche* !'), ('n', 9.60, 11.38, BAS, 'Elle est *morte ici*,/dans le dernier virage.'),
- ('n', 11.42, 12.87, BAS, 'Si tu la regardes/*dans le rétro*'), ('n', 12.89, 13.76, BAS, 'pendant *le virage*,'), ('n', 13.78, 14.97, BAS, 'tu *meurs*/à sa place.'),
- ('p', 15.05, 16.02, BAS, 'Mets ta *ceinture*.'),
- ('n', 16.10, 17.79, BAS, 'Il se retourne :/le siège est *vide*.'), ('n', 17.81, 19.25, BAS, 'Il regarde le rétro :/elle est *là* !'),
- ('n', 19.30, 21.45, BAS, 'Et à chaque fois qu’il/regarde, elle est *plus près*.'),
- ('p', 21.60, 22.30, BAS, '*Flash info*.'), ('p', 22.32, 24.18, BAS, 'Un homme est *mort*/cette nuit, dans le virage.'), ('p', 24.20, 25.55, BAS, 'Il s’appelait/*Jacky Lune*.'),
- ('p', 25.60, 27.12, 1660, 'Ils ont même pas dit/que j’étais *beau*.'), ('n', 27.20, 28.20, BAS, 'Le rétro est *vide*.'), ('n', 28.22, 28.98, BAS, 'Elle est *partie* ?'),
- ('p', 29.80, 31.35, BAS, '{\\fs112}*REGARDE-MOI !*'), ('p', 31.50, 32.50, BAS, 'Tu caches *la route*.'),
- ('n', 32.60, 33.45, BAS, 'Le *virage* arrive !'), ('n', 33.47, 35.42, BAS, 'Elle lui attrape *la tête*/pour l’obliger à regarder !'), ('n', 35.44, 36.75, BAS, 'Et elle écrase/*son chapeau*.'),
- ('p', 36.90, 37.55, BAS, '*Mon chapeau*.'), ('p', 37.57, 38.60, BAS, 'Là, tu *descends*.'), ('p', 38.72, 40.12, BAS, 'La *sécurité*/d’abord !'),
- ('n', 40.30, 41.73, BAS, 'Il l’attache/avec *la ceinture* !'), ('n', 41.75, 43.07, BAS, 'Et il tourne *le rétro*/vers elle !'), ('n', 43.09, 44.40, BAS, 'C’est *elle*/qui se regarde !'),
- ('p', 44.60, 45.38, BAS, '*Coup fatal* !'), ('p', 45.40, 46.44, BAS, '{\\fs112}*AIRBAG GÉANT !!!*'),
- ('n', 47.90, 50.10, BAS, 'Il l’a envoyée jusque/*devant chez elle* !'), ('n', 50.30, 51.78, BAS, 'Une *vieille dame*/ouvre la porte.'),
- ('p', 51.90, 52.45, 1660, '*Bonsoir*.'), ('p', 52.47, 53.66, 1660, 'Je vous ramène/*votre fille*.'),
- ('n', 62.40, 63.68, BAS, 'Et toi, tu l’aurais/*fait monter* ?'), ('n', 63.70, 64.80, BAS, 'Dis-le *en commentaire*.')]
+T = [('n', .15, .66, BAS, '*Minuit*.'), ('n', .68, 2.56, BAS, 'Jacky traverse une/*fête foraine fermée*.'), ('n', 2.58, 4.00, BAS, 'Et un clown lui tend/un *ballon*.'),
+ ('p', 4.15, 5.25, 1660, 'Vous l’avez pas/en *violet* ?'), ('n', 5.30, 6.82, BAS, 'Frérot, c’est le/*clown tueur* !'), ('n', 6.84, 7.72, BAS, 'S’il te donne un ballon,'), ('n', 7.74, 8.95, BAS, 'tu *meurs*/quand il éclate !'),
+ ('n', 9.0, 10.95, BAS, 'Et le ballon *gonfle*/tout seul !'), ('p', 11.1, 12.82, 1660, 'Au moins, c’est pas/de *l’arnaque*.'),
+ ('n', 12.90, 14.72, BAS, 'À chaque fois que/la lumière *clignote*,'), ('n', 14.74, 15.46, BAS, 'il est *plus près*.'), ('n', 15.48, 16.75, BAS, 'Et là, il a *disparu*.'),
+ ('p', 21.28, 22.55, BAS, '{\\fs112}*TU VEUX JOUER ?*'), ('p', 22.85, 24.18, BAS, 'Brosse-toi *les dents*/d’abord.'),
+ ('n', 24.30, 25.92, BAS, 'Ses bras *s’allongent*,/et il l’attrape !'), ('n', 25.94, 27.15, BAS, 'Mais Jacky a/une *idée*.'), ('p', 27.25, 28.42, BAS, '*Chien en ballon !*'),
+ ('n', 28.50, 29.90, BAS, 'Il fait *un nœud*/avec ses bras !'), ('n', 29.92, 31.72, BAS, 'Il l’a transformé en/*chien en ballon* !'),
+ ('n', 31.85, 32.80, BAS, 'Le clown *s’énerve*,'), ('n', 32.88, 34.36, BAS, 'et il lui envoie une/*tarte à la crème*.'), ('n', 34.38, 35.25, BAS, 'Sur *sa veste*.'),
+ ('p', 35.45, 36.05, 1660, '*Ma veste*.'), ('p', 36.07, 37.40, 1660, 'Tiens, je te rends/ton *ballon*.'), ('p', 37.60, 38.35, 1660, '*Coup fatal* !'), ('p', 38.37, 39.18, 1660, '{\\fs112}*BALLON GÉANT !!!*'),
+ ('n', 41.0, 42.06, BAS, 'Le ballon *éclate* !'), ('n', 42.08, 43.80, BAS, 'Et c’est *le clown*/qui s’envole !'),
+ ('p', 44.75, 45.30, 1660, '*Bonsoir*.'), ('p', 45.32, 47.12, 1660, 'Je vous ramène le clown/pour *l’anniversaire*.'), ('n', 47.20, 49.40, BAS, 'Et maintenant, c’est lui/qui a *peur* !'),
+ ('n', 50.0, 51.45, BAS, 'Et toi, tu l’aurais *pris*,/le ballon ?'), ('n', 51.47, 52.60, BAS, 'Dis-le *en commentaire*.')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):

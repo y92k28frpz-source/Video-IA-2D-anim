@@ -1,4 +1,4 @@
-# Son de La Dame blanche (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son du Clown tueur (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])
@@ -78,7 +78,7 @@ def temps_(a, b, g=.5): [pose(boum(58, .20, 16), k * BT, g) for k in range(int(n
 def pieds_(a, b, g=.3): [pose(br(.10, 200, 2600) * np.exp(-u(.10) * 38) + .6 * boum(120, .10, 34), k * BT + d, g) for k in range(int(np.ceil(a / BT)), int(b / BT)) for d in (0, .02, .045)]
 def grillons(a, b, g=.05): [pose(np.sin(2 * np.pi * 4300 * u(.05)) * np.sin(np.pi * u(.05) / .05), x + d, g) for x in np.arange(a, b, .55) for d in (0, .07, .14)]
 def ricane(a, g=.2): pose(voix('r3', .1, 1.4, .3), a, g)
-for c in (1.5, 4.4, 8.1, 11.4, 16.05, 17.75, 21.5, 25.55, 32.55, 35.45, 40.2, 43.05, 48.95, 62.38): fouet(c, .28)
+for c in (1.6, 2.8, 4.05, 7.1, 8.95, 11.0, 14.75, 17.1, 22.7, 24.2, 25.7, 27.15, 31.75, 35.3, 42.7, 45.1, 48.3, 50.0): fouet(c, .26)
 def crisse(a, d=.5, g=.2): x = u(d); w = 2 * np.pi * np.cumsum(980 + 160 * np.sin(2 * np.pi * 5 * x) - 260 * x / d) / R; pose((np.sin(w) + .6 * np.sin(1.51 * w) + .4 * np.sin(2.03 * w) + .8 * br(d, 900, 5000)[:len(x)]) * np.minimum(1, x / .04) * np.minimum(1, (d - x) / .10), a, g)
 def grince(a, d=.9, g=.14): x = u(d); m = x / d; w = 2 * np.pi * np.cumsum(260 + 240 * m + 60 * np.sin(2 * np.pi * 4 * x)) / R; pose(rev(np.sign(np.sin(w)) * (.5 + .5 * np.sin(2 * np.pi * (18 + 14 * m) * x)) * np.sin(np.pi * m) ** .5 * .5, 1.2, .3), a, g)
 def souffle(a, d=1.2, g=.18): x = u(d); m = x / d; pose(rev(br(d, 500, 3200)[:len(x)] * np.sin(np.pi * m) ** 2 * (.7 + .3 * np.sin(2 * np.pi * 7 * x)), 1.4, .4), a, g)
@@ -86,42 +86,44 @@ def coup_(a, g=.5): pose(boum(44, .9, 5), a, g * 1.6); pose(gong(62, .9), a, g *
 def gresille(a, d, g=.12): x = u(d); pose(br(d, 1200, 7000)[:len(x)] * (rng.random(len(x)) ** 6 + .25) * np.minimum(1, x / .02) * np.minimum(1, (d - x) / .02), a, g)
 dehors = lambda d: moteur(d, 40, .11) + pluie(d, .055)
 nuit = lambda d: pluie(d, .05) + .6 * vent(d)
-# --- LA ROUTE, LA FEMME EN BLANC
-ambiance(0, 1.5, dehors); tonnerre(.02, .55, 1.6); N_('01n', .10, 1.25); ambiance(1.5, 4.4, dedans); essuie(1.55, 4.3); coup_(3.05, .30); souffle(3.1, 1.2, .14)
-ambiance(4.4, 6.25, lambda d: moteur(d, 24, .06) + pluie(d, .05)); dire(voix('02de'), 4.45, 1.35, 14); goutter(4.5, 6.2, .10, .5)
-ambiance(6.25, 8.1, dedans); H('03h', 6.30, 1.3); pose(boum(90, .2, 18) + .6 * br(.2, 200, 3000) * np.exp(-u(.2) * 24), 7.98, .6)
-# --- LA LEGENDE
-N_('04n', 8.15, 1.25); ambiance(8.1, 9.95, dedans); ambiance(9.95, 11.4, nuit); coup_(9.98, .5); tonnerre(10.0, .5)
-N_('05n', 11.42, 1.25); ambiance(11.4, 13.2, dedans); [battement(a, .6) for a in (11.5, 12.3)]; ambiance(13.2, 15.0, nuit); crisse(13.22, .55, .16); cogne(13.80, 40, 1.1); debris(13.82, 9, .35); verre_(13.84, .20, 14); fouet(14.5, .4, .4)
-ambiance(15.0, 21.5, dedans); essuie(15.05, 17.6); H('06h', 15.05, 1.35); pouf_(15.75, .3)
-# --- LE SIEGE VIDE, LE RETRO
-N_('07n', 16.10, 1.25); battement(16.6, .6); coup_(17.80, .85); ricane(17.95, .16); N_('08n', 19.30, 1.25); [(battement(a, .7), coup_(a, g)) for a, g in ((19.3, .35), (20.05, .5), (20.8, .7))]; souffle(20.7, .9, .16)
-# --- LA RADIO
-gresille(21.45, .25, .16); ambiance(21.5, 25.55, dedans); gresille(21.7, 3.8, .035); dire(voix('09re'), 21.60, 1.25, 14); gresille(25.40, .16, .15); coup_(24.05, .28)
-H('10h', 25.60, 1.35); ambiance(25.55, 28.86, dedans); essuie(25.7, 28.8); N_('11n', 27.20, 1.2)
-# --- REGARDE-MOI
-pose(br(.03, 1500, 9000), 29.72, 1.1); cogne(29.72, 34, 2.4); hurle('r1', 29.74, .40); pose(sum(gong(m, .9) for m in (86, 87, 93)), 29.72, .10); verre_(29.74, .14, 10); dire(voix('12de'), 29.80, 1.55, 12); ambiance(29.72, 32.55, dehors)
-H('13h', 31.50, 1.35, 15); essuie(31.5, 32.4)
-# --- LE VIRAGE, LE CHAPEAU
-ambiance(32.55, 33.7, dehors); N_('14n', 32.60, 1.3); crisse(32.75, .8, .10); ambiance(33.7, 38.62, dedans); hurle('r1', 34.05, .26); griffe_(33.95, .35); [battement(a, .7) for a in (34.6, 35.2)]; crisse(34.9, .5, .06)
-pouf_(36.05, 1.1); os_(36.06, .30); pose(boum(66, .4, 9), 36.05, 1.0)
-H('15h', 36.90, 1.4, 15); battement(37.75, .6)
-# --- LA CEINTURE, LE RETRO TOURNE
-H('16j', 38.72, 1.45, 12); cogne(38.80, 40, 1.0); eclairs(38.7, 40.1, 12, .18); aura_(38.65, 40.2, .11); ambiance(38.62, 46.42, dedans)
-N_('17n', 40.30, 1.3); [(fouet(a, .8, .26), pouf_(a + .06, .7)) for a in (40.45, 40.72, 40.99)]; pose(tek(1500), 41.25, .8); pose(br(.05, 2000, 9000) * np.exp(-u(.05) * 60), 41.26, .8)
-grince(42.05, .45, .07); pose(tek(1100), 42.55, .7); coup_(43.10, .8); hurle('r1', 43.45, .42); montee(43.3, 1.15, .28, 200, 1600)
-# --- L'AIRBAG GEANT
-H('18j', 44.60, 1.5, 11); cogne(44.7, 36, 1.2); eclairs(44.5, 46.4, 14, .2); aura_(44.5, 46.42, .12); montee(44.8, 1.6, .40, 60, 1400)
-pose(tek(1300), 46.74, .9)
-pose(br(.03, 1500, 9000), 46.94, 1.3); frappe(46.95, 32, 3.0); pose(boum(26, 1.4, 2.6), 46.95, 2.); pose(gong(38, .9), 46.96, .6); pose(boum(56, .5, 7), 47.12, 1.1)
-cogne(47.50, 34, 1.7); pschit(47.5, 1.3, .45); pose(rev(voix('r1', .1, 1.1, .3), 1., .3), 47.55, .42); x_ = u(1.35); pose(np.sin(2 * np.pi * np.cumsum(1500 - 950 * (x_ / 1.35) ** 1.5) / R) * np.sin(np.pi * x_ / 1.35) ** .6, 47.65, .09); N_('19n', 47.90, 1.35); ambiance(47.5, 48.95, dehors)
-ambiance(48.95, 53.69, nuit); cogne(49.55, 48, 1.3); debris(49.6, 5, .25); glisse(49.6, .08)
-# --- LA VIEILLE DAME
-N_('20n', 50.30, 1.2); grince(50.45, 1.1, .11); H('21h', 51.90, 1.35); 
+# --- LA FETE FORAINE, LE BALLON
+foire_ = lambda d: .9 * vent(d) + pluie(d, .006)
+def etire_(a, d=.9, g=.2, f0=260, f1=900): x = u(d); m = x / d; w = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * m + 40 * np.sin(2 * np.pi * 17 * x)) / R; pose((np.sin(w) + .5 * np.sign(np.sin(w * .5)) * np.sin(3 * w)) * (.55 + .45 * np.sin(2 * np.pi * (26 + 20 * m) * x)) * np.sin(np.pi * m) ** .5 * .6 + br(d, 1500, 6000)[:len(x)] * np.sin(np.pi * m) * .15, a, g)      # caoutchouc qui couine
+def gonfle(a, d=.6, g=.25): x = u(d); m = x / d; pose(br(d, 600, 5000)[:len(x)] * np.sin(np.pi * m ** .7) ** 1.5 + .35 * np.sin(2 * np.pi * np.cumsum(120 + 260 * m) / R) * np.sin(np.pi * m), a, g)
+def eclate(a, g=1.): pose(br(.03, 800, 14000) * np.exp(-u(.03) * 60), a, g * 1.3); pose(br(.18, 300, 7000) * np.exp(-u(.18) * 30), a, g); pose(boum(95, .20, 18), a, g)
+def grille_(a, g=.5): pose(boum(120, .08, 40), a, g); pose(br(.05, 1500, 9000) * np.exp(-u(.05) * 70), a, g); x = u(.14); pose(np.sign(np.sin(2 * np.pi * 100 * x)) * np.exp(-x * 14) * .25, a, g * .6)      # la lumière qui claque
+def rires(a, b, g=.12):      # enfants : petits cris de joie synthétiques
+    for y in np.arange(a, b, .16): f = rng.uniform(620, 1100); x = u(.17); w = 2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(np.pi * x / .17))) / R; pose((np.sin(w) + .6 * np.sin(2 * w) + .35 * np.sin(3 * w) + .2 * np.sin(4 * w)) * np.sin(np.pi * x / .17) ** 1.2, y + rng.uniform(-.05, .05), g * rng.uniform(.5, 1))
+ambiance(0, 20.95, foire_); N_('01n', .15, 1.25); grince(.4, 1.1, .06); coup_(1.62, .45); etire_(2.85, .9, .10); pouf_(3.55, .25)
+H('02h', 4.15, 1.4, 15); etire_(5.0, .3, .06, 500, 700)
+N_('03n', 5.30, 1.25); coup_(7.1, .5); [battement(a, .6) for a in (7.6, 8.3)]; ricane(7.2, .12)
+N_('04n', 9.0, 1.25); gonfle(9.05, .55, .32); gonfle(9.75, .55, .36); etire_(10.2, .7, .16, 300, 1200); H('05h', 11.1, 1.35, 15); etire_(11.2, 1.4, .05, 900, 1300)
+# --- LA LUMIERE QUI CLIGNOTE
+N_('06n', 12.90, 1.25); [(grille_(a, .7), gresille(a, .16, .10), battement(a + .15, .6)) for a in (12.82, 13.52, 14.16, 14.75)]; coup_(13.55, .35); coup_(14.18, .5); souffle(15.6, 1.2, .14); grille_(15.55, .8)
+dire(voix('00c'), 17.25, 1.35, 14); [battement(a, .7) for a in (17.3, 18.3, 19.2, 19.95, 20.55)]; grince(19.2, .9, .08); grille_(20.96, 1.)
+# --- TU VEUX JOUER
+pose(br(.03, 1500, 9000), 21.20, 1.1); cogne(21.20, 34, 2.4); hurle('r1', 21.22, .34); pose(sum(gong(m, .9) for m in (86, 87, 93)), 21.20, .10); dire(voix('07c'), 21.28, 1.6, 12); ambiance(21.2, 31.7, foire_)
+H('08h', 22.85, 1.4, 15); goutte(22.72, .12)
+# --- LES BRAS, LE NOEUD
+N_('09n', 24.30, 1.25); etire_(24.25, 1.2, .26, 180, 700); hurle('r1', 24.4, .16); [fouet(a, .45, .3) for a in (25.75, 26.0, 26.25)]; pose(boum(66, .4, 9), 26.4, 1.0); etire_(26.3, .4, .18, 500, 350)
+H('10j', 27.25, 1.5, 12); cogne(27.3, 40, 1.0); eclairs(27.15, 28.4, 12, .18); aura_(27.15, 28.45, .11)
+N_('11n', 28.50, 1.3); [(fouet(a, .6, .24), etire_(a, .26, .24, 500, 1300), pouf_(a + .08, .5)) for a in (28.6, 28.9, 29.2, 29.5)]; pouf_(30.13, 1.1); eclate(30.12, .5); etire_(30.4, .5, .20, 900, 1500); [goutte(a, .3) for a in (30.75, 31.15, 31.45)]
+# --- LA TARTE, LA VESTE
+ambiance(31.7, 39.2, foire_); hurle('r1', 31.78, .30); N_('12n', 31.85, 1.3); battement(32.3, .6); fouet(32.95, .8, .4)
+plouf(33.55, 1.0); pose(boum(66, .4, 9), 33.55, 1.2); pose(br(.3, 200, 2500) * np.exp(-u(.3) * 12), 33.55, 1.0); goutter(34.0, 35.2, .14, .35)
+H('13h', 35.45, 1.45, 15); battement(35.5, .6); battement(36.3, .7); aura_(35.6, 37.5, .08); montee(36.4, 1.1, .12, 60, 300)
+H('14j', 37.60, 1.5, 11); cogne(37.65, 36, 1.2); eclairs(37.5, 39.1, 14, .2); aura_(37.5, 39.2, .12); gonfle(37.8, .6, .45); gonfle(38.4, .7, .5); etire_(38.3, .88, .22, 260, 1700); montee(37.7, 1.5, .34, 60, 1200)
+pose(tek(1500), 39.40, .45)
+pose(br(.03, 1500, 9000), 39.65, 1.2); pose(boum(40, .5, 8), 39.65, 1.4)
+eclate(40.24, 2.2); frappe(40.25, 32, 3.0); pose(boum(26, 1.4, 2.6), 40.25, 2.); pose(gong(38, .9), 40.26, .5); debris(40.4, 8, .35)
+# --- IL S'ENVOLE
+ambiance(40.3, 43.9, foire_); N_('15n', 41.0, 1.35); pschit(40.7, 1.5, .5); hurle('r1', 40.75, .36); x_ = u(2.3); pose((np.sin(2 * np.pi * np.cumsum(620 + 900 * (x_ / 2.3) + 160 * np.sin(2 * np.pi * 9 * x_)) / R) + .5 * np.sin(2 * np.pi * np.cumsum(1240 + 1800 * (x_ / 2.3)) / R)) * (.6 + .4 * np.sin(2 * np.pi * 27 * x_)) * np.sin(np.pi * x_ / 2.3) ** .6, 41.1, .10); ding(43.68, .28)
+# --- L'ANNIVERSAIRE
+ambiance(43.85, 51.9, nuit); fouet(44.2, .7, .4); cogne(44.22, 46, 1.6); debris(44.26, 5, .3); grince(44.62, .45, .12); H('16h', 44.75, 1.4, 15)
+[(pouf_(a, .3), ding(a, .05)) for a in (47.18, 47.3, 47.42)]; rires(47.2, 49.95, .11); youyou(47.25, .7, 1250, .07); N_('17n', 47.20, 1.35); hurle('r1', 48.35, .34); [pose(boum(110, .14, 24), a, .4) for a in np.arange(48.4, 49.9, .23)]; rires(50.0, 51.9, .035)
 # --- LA QUESTION
-ambiance(62.37, 64.78, nuit)
-N_('25n', 62.40, 1.25); souffle(63.9, .9, .10)
-pose(br(.03, 1500, 9000), 64.94, 1.2); cogne(64.94, 32, 2.6); hurle('r1', 64.95, .5, .6, .15); pose(sum(gong(m, .6) for m in (86, 87, 93)), 64.94, .12)
+N_('18n', 50.0, 1.25); ambiance(51.9, 54.0, foire_); grille_(52.35, .5); etire_(52.6, 1.2, .10, 300, 1000); battement(52.6, .8); battement(53.2, .9); gonfle(53.1, .7, .22)
+eclate(53.9, 1.6); cogne(53.9, 34, 1.8)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())

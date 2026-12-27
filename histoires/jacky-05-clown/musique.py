@@ -1,4 +1,4 @@
-# La Dame blanche. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
+# Le clown tueur. Musique originale façon anime, calée sur le montage (temps en secondes de la vidéo finale).
 # python3 musique.py sons.wav bus.npy sortie.wav   (sons.wav, bus.npy : sorties de son.py)
 # Il faut : fluidsynth + fluid-soundfont-gm (FluidR3, licence MIT), pip install mido
 from montage import vers as VERS, FIN
@@ -68,24 +68,29 @@ def boite(a, b, e=.42, v=62, i=('vibra',)):
 def tapis(a, d, notes, v=80): N('trem', a, d, notes, v); N('celli', a, d, (notes[0] - 24, notes[0] - 12), v)
 def sting(a, v=116): N('hit', a, .8, (26, 38, 50), v); N('trem', a, .9, (74, 75, 80, 81), v - 12); N('cuivre', a, .6, (50, 51, 56), v - 12)
 def pouls(a, b, e=.30, v=88, n=(38, 38, 39, 38)): [(N('celli', a + k * e, .16, (n[k % 4], n[k % 4] - 12), v), N('taiko', a + k * e, .2, 38, v - 14)) for k in range(int((b - a) / e))]
-sting(0, 96); boite(.2, 4.3); tapis(0, 4.3, (62, 65, 69), 66); N('flute', 3.0, 1.3, (74, 75), 70)
-tapis(4.4, 1.8, (62, 63, 68), 72); PIZ(6.35, .22)
-tapis(8.1, 1.8, (62, 65, 68), 86); sting(9.98, 104); tapis(9.98, 1.4, (61, 62, 68), 88); pouls(11.4, 13.2, .30, 86); tapis(11.4, 3.5, (62, 63, 69), 82); sting(13.80, 112); N('choeur', 13.8, 1.1, (50, 51, 57), 94)
-PIZ(15.05, .14); tapis(16.1, 1.6, (62, 63), 72); boite(16.2, 17.6, .28, 66, ('piano',)); sting(17.80, 120); tapis(18.7, 2.7, (62, 63, 68), 90); [N('piano', a, .9, (26, 38), 100) for a in (19.3, 20.05, 20.8)]; [N('trem', a, .5, (74 + k, 75 + k), 88 + 6 * k) for k, a in enumerate((19.3, 20.05, 20.8))]
-N('celli', 21.6, 3.8, (26, 33), 74); [N('piano', 21.9 + k * .9, 1., n_, 60) for k, n_ in enumerate((62, 65, 61, 57))]; PIZ(25.65, .22)
-boite(27.2, 28.8, .40, 58, ('vibra',)); N('trem', 27.2, 1.6, (74, 75), 70)
-sting(29.72, 127); B(29.72, (KICK, CR), 118); N('choeur', 29.72, 1.6, (62, 63, 69), 112); PIZ(31.5, .15)
-# --- le virage : poursuite
-pouls(32.55, 36.0, .23, 104, (38, 39, 42, 39)); N('choeur', 32.55, 3.4, (50, 51, 57), 98); tapis(32.55, 3.4, (62, 63, 69), 98); [B(32.55 + .46 * k, (KICK, SN)[k % 2], 100) for k in range(7)]
-N('hit', 36.05, .5, (38, 50), 116); N('piano', 36.9, 1.4, 38, 84); [N('piano', 37.0 + k * .34, .8, n_, 66) for k, n_ in enumerate((81, 80, 75, 74))]; N('celli', 37.2, 1.4, (26, 33), 84)
-[(N('hit', a, .3, (26, 38, 50), v), B(a, (KICK, CR), 116)) for a, v in ((38.80, 118), (39.35, 122))]; N('koto', 38.72, .8, (62, 69, 74), 108); N('shami', 39.0, .8, (62, 69), 96); [N('taiko', 38.9 + .115 * k, .2, 38, 64 + 5 * k) for k in range(11)]
-rock(40.2, 0, 8, 1.); sting(43.10, 124); N('choeur', 43.1, 1.35, (62, 69, 74), 108); [B(43.3 + k * .08, SN, 50 + 5 * k, 'orch') for k in range(14)]
-N('hit', 44.6, .6, (26, 38, 50), 120); N('koto', 44.6, .8, (62, 69, 74), 104); rock(44.7, 0, 5, 1.)
-N('hit', 46.95, .3, (26, 38, 50), 127); B(46.95, (KICK, CR), 124); N('choeur', 46.95, .5, (74, 81, 86), 116); rock(47.5, 0, 6, 1.); N('hit', 49.57, .4, (26, 38, 50), 122)
-# --- la maison, la photo
-[N('harpe', 50.3 + k * .30, 1.2, n_, 84) for k, n_ in enumerate((62, 69, 74, 77, 74, 69, 62, 65, 69, 74, 77))]; N('cordes', 50.3, 3.4, (62, 65, 69), 62)
-boite(62.4, 64.7, .36, 66); tapis(62.4, 2.3, (62, 65, 69), 76)
-sting(64.94, 127); B(64.94, (KICK, CR), 120)
+# --- fête foraine : valse de manège détraquée (orgue de barbarie = clavinet + vibraphone + flûte), ré mineur
+VAL = [(0, 74), (1, 77), (2, 81), (3, 82), (4, 81), (5, 77), (6, 76), (7, 73), (8, 69), (9, 74), (10, 73), (11, 74)]
+def manege(a, b, e=.26, v=78, faux=0, i=('clav', 'vibra')):
+    k = 0
+    while a + k * e < b - .05:
+        x = a + k * e; q = k % 12; [N(j, x, e * .9, VAL[q][1] + (faux and k % 5 == 3), v) for j in i]
+        ac = ((50, 57, 62, 65), (50, 57, 62, 65), (45, 57, 61, 67), (50, 57, 62, 65))[q // 3]; N('pizz', x, .2, ac[0] if q % 3 == 0 else ac[1:], v * (.95 if q % 3 == 0 else .72)); k += 1
+sting(0, 90); manege(.2, 4.0, .30, 74, 1); tapis(1.6, 2.4, (62, 65, 69), 62)
+PIZ(4.2, .15); tapis(5.3, 1.7, (62, 63, 68), 80); sting(7.10, 112); pouls(7.1, 8.95, .28, 88); tapis(7.1, 1.8, (62, 63, 69), 84); [N('flute', 9.0 + k * .22, .24, 70 + k, 70 + 3 * k) for k in range(9)]; PIZ(11.1, .24)
+[(N('piano', a, .9, (26 + k, 38 + k), 100), N('trem', a, .6, (74 + k, 75 + k), 86 + 6 * k)) for k, a in enumerate((12.82, 13.52, 14.16))]; tapis(12.85, 2.6, (62, 63, 68), 84); sting(14.75, 108); boite(15.6, 17.1, .42, 56, ('vibra',))
+manege(17.3, 20.9, .40, 54, 1, ('vibra',)); N('celli', 17.2, 3.7, (26, 33), 80); [N('trem', 19.1 + k * .45, .45, (73 + k, 74 + k), 78 + 7 * k) for k in range(4)]
+sting(21.20, 127); B(21.20, (KICK, CR), 118); N('choeur', 21.2, 1.4, (62, 63, 69), 112); PIZ(22.8, .17)
+pouls(24.2, 27.1, .23, 98, (38, 39, 42, 39)); N('choeur', 24.2, 2.8, (50, 51, 57), 94); tapis(24.2, 2.8, (62, 63, 69), 92); [B(24.2 + .46 * k, (KICK, SN)[k % 2], 98) for k in range(6)]
+N('hit', 27.3, .4, (26, 38, 50), 120); B(27.3, (KICK, CR), 116); N('koto', 27.25, .8, (62, 69, 74), 108); [N('taiko', 27.35 + .115 * k, .2, 38, 64 + 5 * k) for k in range(9)]
+rock(28.45, 0, 4, 1.); N('hit', 30.12, .4, (38, 50), 116); manege(30.2, 31.6, .17, 92)
+sting(31.78, 116); pouls(31.8, 33.4, .23, 100); N('hit', 33.55, .5, (38, 50), 118); N('piano', 34.0, 1.2, 38, 80)
+[N('piano', 35.5 + k * .34, .8, n_, 66) for k, n_ in enumerate((81, 80, 75, 74))]; N('celli', 35.4, 2., (26, 33), 88); N('choeur', 36.3, 1.2, (50, 57, 62), 90)
+N('hit', 37.65, .6, (26, 38, 50), 122); N('koto', 37.6, .8, (62, 69, 74), 104); rock(37.75, 0, 4, 1.); [B(38.5 + k * .06, SN, 50 + 5 * k, 'orch') for k in range(11)]
+N('hit', 39.65, .3, (26, 38, 50), 127); B(39.65, (KICK, CR), 124); N('choeur', 39.65, .5, (74, 81, 86), 116)
+N('hit', 40.25, .6, (26, 38, 50), 127); B(40.25, (KICK, CR), 124); rock(40.6, 0, 9, 1.); N('harpe', 43.68, .8, (86, 90, 93), 96)
+N('hit', 44.22, .4, (26, 38, 50), 116); [N('harpe', 44.8 + k * .28, 1., n_, 82) for k, n_ in enumerate((62, 69, 74, 77, 74, 69, 62, 69))]; N('cordes', 44.8, 2.3, (62, 65, 69), 60)
+MAJ = [(0, 74), (1, 78), (2, 81), (3, 83), (4, 81), (5, 78), (6, 79), (7, 76), (8, 73), (9, 74), (10, 78), (11, 74)]; VAL = MAJ; manege(47.2, 51.8, .17, 98, 0, ('clav', 'vibra', 'cuatro')); [B(47.2 + .51 * k, KICK, 92) for k in range(9)]; [B(47.2 + .51 * k + .17 * h, HH, 60) for k in range(9) for h in (1, 2)]
+VAL = [(q, m) for q, m in enumerate((74, 77, 81, 82, 81, 77, 76, 73, 69, 74, 73, 74))]; manege(52.0, 53.6, .40, 60, 1, ('vibra',)); tapis(52.0, 1.8, (62, 63, 68), 80); sting(53.9, 120)
 # ---- rendu piste par piste
 d = tempfile.mkdtemp(); n = int(FIN * R)
 def rend(k):
@@ -100,9 +105,9 @@ from concurrent.futures import ThreadPoolExecutor
 P = dict(zip(E, ThreadPoolExecutor(4).map(rend, E))); X = np.zeros((n, 2))
 for k, x in P.items(): a = np.abs(x).max(1); X += x * (G[k] * .16 / (np.sqrt(np.mean(x[a > .02] ** 2)) + 1e-9) * .35 if (a > .02).any() else 0)
 t = np.arange(n) / R
-for a, b in ((28.86, 29.70), (36.30, 36.85), (46.44, 46.93), (47.28, 47.48), (64.76, 64.92)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
+for a, b in ((20.98, 21.18), (39.18, 39.63), (40.02, 40.23), (53.70, 53.88)): a, b = vers(a), vers(a) + b - a; X *= np.where((t > a) & (t < b), .06, 1)[:, None]      # silences nets
 # niveau : régulier d'une scène à l'autre, puis baissé sous les voix
-NIV = [(0, .10), (4.3, .09), (6.3, .08), (8.1, .10), (9.9, .13), (11.4, .10), (13.6, .14), (15, .09), (16.1, .09), (17.7, .15), (19, .12), (21.3, .12), (21.7, .06), (25.4, .07), (27, .07), (28.9, .08), (29.7, .17), (31.2, .12), (31.5, .08), (32.5, .13), (36, .14), (36.8, .07), (38.5, .08), (38.8, .14), (40.2, .13), (43, .15), (46.9, .16), (49.6, .13), (50.3, .08), (53.6, .08), (62.4, .09), (64.7, .10), (64.94, .17), (65.6, .15)]
+NIV = [(0, .12), (4.0, .09), (5.2, .10), (7.1, .13), (9, .10), (11, .08), (12.8, .13), (15, .08), (17.2, .08), (19.5, .11), (21.2, .17), (22.7, .08), (24.2, .13), (27.2, .13), (28.5, .13), (31.8, .14), (33.6, .12), (35.3, .08), (37.6, .13), (39.6, .16), (41, .14), (44, .12), (44.8, .08), (47.1, .12), (50, .10), (51.9, .10), (53.8, .15), (54.3, .14)]
 niv = np.interp(t, [vers(a) for a, _ in NIV], [b for _, b in NIV])
 def rms(x, s): m = int(s * R); c = np.cumsum(np.r_[0, (x ** 2).mean(1)]); i = np.arange(n); a, b = np.maximum(0, i - m // 2), np.minimum(n, i + m // 2); return np.sqrt((c[b] - c[a]) / (b - a) + 1e-10)
 X *= (niv / np.maximum(rms(X, 2.4), .012))[:, None]; X = np.tanh(X * 1.6) / 1.6

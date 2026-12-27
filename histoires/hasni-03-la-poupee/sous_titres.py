@@ -9,12 +9,12 @@ T = [('p', .32, 1.05, 1690, 'AHAHA !'), ('p', 1.07, 1.60, 1690, 'Une *poupée* ?
  ('p', 4.65, 7.65, 1660, '♪ Aaaah *ya galbi*… ♪'),
  ('p', 9.97, 10.65, 1660, '{\\fs104}*HARSSEUH !*'), ('p', 10.67, 11.38, 1660, '{\\fs104}*HARSSEUH !!*'),
  ('p', 11.52, 12.00, 1660, '*Hasni* !'), ('p', 12.02, 12.84, 1660, 'Il faut que *tu nous aides* !'), ('p', 12.86, 14.00, 1660, 'Cette poupée/s’appelle *Annabila*.'), ('p', 14.02, 15.15, 1660, 'Elle *terrorise*/tout le monde !'),
- ('p', 15.27, 16.05, 1660, 'Wesh *sahbi* ?'), ('p', 16.07, 16.80, 1660, 'Une *poupée* ?'), ('p', 16.82, 17.50, 1660, 'AHAHAHA !'), ('p', 17.52, 18.02, 1660, 'Hada *mka∗∗∗* !'), ('p', 18.04, 19.02, 1660, 'Tu m’appelles/pour *une poupée* ?'),
+ ('p', 15.27, 16.05, 1660, 'Wesh *sahbi* ?'), ('p', 16.07, 16.80, 1660, 'Une *poupée* ?'), ('p', 16.82, 17.50, 1660, 'AHAHAHA !'), ('p', 17.52, 18.02, 1660, 'Hada *mquawoud* !'), ('p', 18.04, 19.02, 1660, 'Tu m’appelles/pour *une poupée* ?'),
  ('p', 19.10, 20.36, 1660, 'Hasni, je suis *sérieux* !'), ('p', 20.38, 21.32, 1660, 'Elle a *tué* tous ceux'), ('p', 21.34, 22.25, 1660, 'qui sont entrés/dans *cette maison* !'),
  ('p', 22.42, 23.08, 1660, 'Bon, *saha*…'), ('p', 23.10, 23.75, 1660, 'bouge pas, *sahbi*.'), ('p', 23.77, 24.98, 1660, 'Je vais lui apprendre/*le respect*.'),
- ('p', 30.02, 30.58, 1660, '*Wesh* ?!'), ('p', 30.60, 31.36, 1660, 'Même *la porte*,'), ('p', 31.38, 32.38, 1660, 'elle est *mka∗∗∗* ici !'),
+ ('p', 30.02, 30.58, 1660, '*Wesh* ?!'), ('p', 30.60, 31.36, 1660, 'Même *la porte*,'), ('p', 31.38, 32.38, 1660, 'elle est/*mquawouda* ici !'),
  ('p', 34.22, 36.05, 1660, 'Tu n’aurais *jamais*/dû entrer ici…'),
- ('p', 36.17, 36.60, 1660, 'AHAHAHA !'), ('p', 36.62, 38.18, 1660, 'Sahbi, t’es *mka∗∗∗* toi !'), ('p', 38.20, 39.15, 1660, 'Tu *me connais pas*/ou quoi ?'),
+ ('p', 36.17, 36.60, 1660, 'AHAHAHA !'), ('p', 36.62, 38.18, 1660, 'Sahbi, t’es/*mquawouda* toi !'), ('p', 38.20, 39.15, 1660, 'Tu *me connais pas*/ou quoi ?'),
  ('p', 40.27, 41.95, 1660, 'JE VAIS PRENDRE/*TON ÂME !*'),
  ('p', 42.12, 42.95, 1660, 'OHHHH !'), ('p', 42.97, 43.98, 1660, '{\\fs104}*LA BÂTARDE !!!*'),
  ('p', 44.82, 47.00, 1660, 'JE SUIS LE DÉMON/*LE PLUS PUISSANT !*'),
@@ -29,7 +29,7 @@ T = [('p', .32, 1.05, 1690, 'AHAHA !'), ('p', 1.07, 1.60, 1690, 'Une *poupée* ?
  ('p', 78.42, 79.46, 1660, 'S’il te plaît…'), ('p', 79.48, 80.56, 1660, 'ne me fais *plus de mal*…'),
  ('p', 80.64, 81.32, 1660, 'Alors dis :'), ('p', 81.34, 82.12, 1660, '*VIVE L’ALGÉRIE !*'),
  ('p', 82.22, 82.98, 1660, '*VIVE L’ALGÉRIE !*'), ('p', 83.00, 83.86, 1660, 'Et *Cheb Hasni* !'),
- ('p', 85.67, 86.66, 1660, 'Hadi *mka∗∗∗* !')]
+ ('p', 85.67, 86.66, 1660, 'Hadi *mquawouda* !')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)
 def ev(p, a, b, y, x):

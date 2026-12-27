@@ -59,11 +59,7 @@ def ding(a, g=.2): x = u(1.); pose(sum(np.sin(2 * np.pi * f * x) * np.exp(-x * q
 def clameur(a, b, g=.3, d0=.12): ambiance(a, b, lambda d: (br(d, 350, 1500)[:int(d * R)] + .55 * br(d, 1500, 4200)[:int(d * R)]) * g * np.minimum(1, u(d)[:int(d * R)] / d0) * (.72 + .16 * np.sin(2 * np.pi * 2.7 * u(d)[:int(d * R)]) + .12 * np.sin(2 * np.pi * 5.3 * u(d)[:int(d * R)])))
 def sifflet(a, g=.05, f=2300): x = u(.55); pose(np.sin(2 * np.pi * np.cumsum(f + 500 * np.sin(np.pi * x / .55) ** 2) / R) * np.sin(np.pi * x / .55) ** .7, a, g)
 def claps(a, b, bt=60 / 98, g=.20): [pose(sum(np.pad(br(.05, 900, 5200) * np.exp(-u(.05) * 70), (int(rng.uniform(0, .03) * R), 0))[:int(.05 * R)] for _ in range(6)), x, g) for x in np.arange(a, b, bt)]
-# bip : le gros mot est coupé et couvert
-def bip(v, a, b):
-    i, j = int(a * R), int(b * R); v = v.copy(); m = 220; niv_ = np.sqrt(np.mean(v[max(0, i - R // 3):i] ** 2)); s_ = np.sin(2 * np.pi * 1000 * np.arange(j - i) / R) * niv_ * 1.15; s_[:m] *= np.linspace(0, 1, m); s_[-m:] *= np.linspace(1, 0, m); v[i:j] = s_; return v
-BIP = dict(h03=(2.41, 2.66), h05=(1.52, 1.78), h06=(1.42, 1.62), h15=(.42, .66))
-def H(nom, at, g=1.25, e=14, salle_=0): v = voix(nom); v = bip(v, *BIP[nom]) if nom in BIP else v; dire(rev(v, .7, .12) if salle_ else v, at, g, e)
+def H(nom, at, g=1.25, e=14, salle_=0): v = voix(nom); dire(rev(v, .7, .12) if salle_ else v, at, g, e)
 VX = dict(h00=.3, h01=3.95, h02=9.95, p01=11.5, h03=15.25, p02=19.08, h04=22.4, h05=30.0, a01=34.2, h06=36.15, a02=40.25, h07=42.1, a03=44.8, h08=47.1, h09=51.0, h10=56.2, a04=60.95, h11=63.3, h12=66.85, a05=69.5, h13=71.12, a06=78.35, h14=80.62, a07=82.2, h15=85.65)
 FO = dict(h00=1.35, h02=1.45, h07=1.4, h09=1.4, h10=1.4, h12=1.5, h13=1.55, a01=1.35, a02=1.45, a03=1.4, a04=1.5, a05=1.4)
 for nom, at in VX.items(): H(nom, at, FO.get(nom, 1.25), 13 if nom in ('h12', 'a03', 'a04') else 14, at > 28 or at < 3)

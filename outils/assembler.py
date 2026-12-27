@@ -8,13 +8,17 @@ for a, b in L:
     x = b
 if x != N: sys.exit(f'il manque la fin : {x} images sur {N}')
 open(B + 'liste.txt', 'w').write(''.join(f"file '{B}u/{a}_{b}.mp4'\n" for a, b in L)); O = B + sys.argv[2] + '.mp4'
-ENT = ['-r', '30', '-f', 'concat', '-safe', '0', '-i', B + 'liste.txt', '-i', B + 'son.m4a']; FIL = 'setpts=N/30/TB'; ass = f'ass={B}st.ass:fontsdir={H}police[v]'
-if INS:      # scène ajoutée (voir outils/inserer.sh)
+L = [f'{B}u/{a}_{b}.mp4' for a, b in L]
+if INS:      # scène ajoutée (voir outils/inserer.sh) : le morceau où elle entre est coupé en deux, puis tout est mis bout à bout
     LI = sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f in glob.glob(B + 'i/*_*.mp4') if 'tmp' not in f)
     if [q[0] for q in LI] != [INS[1]] + [q[1] for q in LI[:-1]] or LI[-1][1] != INS[2]: sys.exit(f'scène ajoutée incomplète : {LI}')
-    open(B + 'liste2.txt', 'w').write(''.join(f"file '{B}i/{a}_{b}.mp4'\n" for a, b in LI)); ENT += ['-r', '30', '-f', 'concat', '-safe', '0', '-i', B + 'liste2.txt']
-    FIL = f"setpts=N/30/TB,split[p][q];[p]trim=end_frame={INS[0]},setpts=PTS-STARTPTS[p];[q]trim=start_frame={INS[0]},setpts=PTS-STARTPTS[q];[2:v]setpts=N/30/TB[r];[p][r][q]concat=n=3,setpts=N/30/TB"
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *ENT, '-filter_complex', f'[0:v]{FIL},{ass}', '-map', '[v]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'copy', '-movflags', '+faststart', O], check=True)
+    k = INS[0] // 50; c = INS[0] % 50; M = [f'{B}i/{a}_{b}.mp4' for a, b in LI]; os.makedirs(B + 'coupe', exist_ok=True)
+    if c:
+        for nom, sel in (('avant', f'lt(n,{c})'), ('apres', f'gte(n,{c})')): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-i', L[k], '-vf', f"select='{sel}',setpts=N/30/TB", '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '8', '-pix_fmt', 'yuv420p', f'{B}coupe/{nom}.mp4'], check=True)
+        L[k:k + 1] = [B + 'coupe/avant.mp4', *M, B + 'coupe/apres.mp4']
+    else: L[k:k] = M
+    open(B + 'liste.txt', 'w').write(''.join(f"file '{f}'\n" for f in L))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', B + 'liste.txt', '-i', B + 'son.m4a', '-vf', f'setpts=N/30/TB,ass={B}st.ass:fontsdir={H}police', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'copy', '-movflags', '+faststart', O], check=True)
 print(O, subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=width,height,nb_read_packets:format=duration,size', '-of', 'csv=p=0', O], capture_output=True, text=True).stdout.split())
 r = subprocess.run(['ffmpeg', '-v', 'error', '-i', O, '-vf', 'scale=54:96,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout; X = np.frombuffer(r, np.uint8).reshape(-1, 96, 54).astype(float); d = lambda a, b: np.abs(X[a] - X[b]).mean()
 for i in range(2, len(X) - 2):

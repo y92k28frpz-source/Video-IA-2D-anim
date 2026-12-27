@@ -103,7 +103,7 @@ def vitre_(a, g=.4): pose(boum(210, .10, 30), a, g); pose(np.sin(2 * np.pi * 145
 def couine(a, d=.3, g=.14, f0=900, f1=1500): x = u(d); m = x / d; pose((np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * m + 50 * np.sin(2 * np.pi * 31 * x)) / R)) * np.sin(np.pi * m) ** .7, a, g)
 def ciseaux(a, g=.3): [pose(br(.07, 3500, 14000) * np.exp(-u(.07) * 45) + .4 * np.sin(2 * np.pi * 5200 * u(.07)) * np.exp(-u(.07) * 50), a + k * .13, g) for k in (0, 1)]
 def pas_(a, g=.28): pose(boum(150, .08, 40), a, g); pose(br(.06, 1500, 7000) * np.exp(-u(.06) * 60), a, g * .6)
-ambiance(0, 14.58, salon_); tic(.05, 14.5); cloche(.02, .22); N_('01n', .15, 1.25); coup_(1.62, .35); onde(2.72, .16); couine(2.75, .35, .05, 1300, 1900)
+ambiance(0, 14.58, salon_); tic(.05, 14.5); cloche(.02, .22); N_('01n', .15, 1.25); coup_(1.62, .35); onde(3.3, .07)
 H('02h', 4.05, 1.4, 15); N_('03n', 5.40, 1.25); onde(6.1, .12); coup_(6.8, .4); ciseaux(7.9, .22); ciseaux(8.35, .25); [battement(a, .6) for a in (8.7, 9.5)]; grince(8.75, 1.1, .10); [grille_(a, .6) for a in (9.1, 9.3)]; ciseaux(9.75, .3)
 H('04h', 10.35, 1.4, 15); fouet(11.35, .4, .4); [pas_(a) for a in (11.2, 11.42)]; N_('05n', 11.80, 1.25); coup_(11.85, .45); [battement(a, .7) for a in (12.4, 13.2, 14.0)]; grille_(13.82, .6); montee(13.2, 1.38, .10, 60, 420)
 onde(14.95, .10, .8); grince(14.75, .9, .05); battement(15.05, .55); battement(15.55, .7)

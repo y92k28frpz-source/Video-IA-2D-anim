@@ -1,4 +1,4 @@
-# Jacky Lune, épisode 3 : « Le reflet en retard » (à valider, environ 65 s)
+# Jacky Lune, épisode 4 : « Le reflet en retard » (validé, environ 65 s)
 
 Lieu : un vieux salon de coiffure, la nuit. Un seul grand miroir, des néons qui clignotent.
 La règle : si ton reflet bouge en retard, ne lui tourne pas le dos, sinon il prend ta place.
@@ -7,7 +7,7 @@ Indice de la chute : la lune du chapeau. Vrai Jacky : toujours du même côté. 
 | Temps | À l'image | Qui | Texte |
 |---|---|---|---|
 | 0–4 | Jacky devant le miroir. Il lève la main. Le reflet la lève une seconde après. | Narrateur | Minuit. Jacky se regarde dans le miroir. Et son reflet bouge en retard. |
-| 4–6 | Gros plan. | Jacky | T'es lent, toi. |
+| 4–6 | Gros plan. | Jacky | Tu es lent, toi. |
 | 6–12 | Ancienne photo du coiffeur, puis son fauteuil vide. | Narrateur | Frérot, attention ! Si ton reflet est en retard, ne lui tourne jamais le dos. Sinon, il prend ta place ! |
 | 12–14 | Il se retourne pour regarder son manteau. | Jacky | Attends, je vérifie derrière. |
 | 14–18 | Silence. Dans son dos, le reflet ne s'est pas retourné. Il sourit. | Narrateur | Il a tourné le dos ! Et le reflet, lui, le regarde encore. |

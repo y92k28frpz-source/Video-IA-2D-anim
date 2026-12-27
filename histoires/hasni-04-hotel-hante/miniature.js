@@ -1,6 +1,6 @@
 // node miniature.js : miniature 1080x1920 (plan MI de la scène + ticket + titre). Rendre avant : DSF=2 Q="ss=1&ms=4" node engine3d/render3d.js <dossier> preview 96.5 (dans une copie du dossier)
 const { chromium } = require('playwright'), fs = require('fs'), D = __dirname + '/', b = (f, m) => `data:${m};base64,` + fs.readFileSync(D + f).toString('base64');
-const LIG = [{ m: [["L'HÔTEL", '#fff6e2']], y: 1300, t: 250 }, { m: [['HANTÉ', '#ff2b36']], y: 1530, t: 290 }];
+const LIG = [{ m: [["L'HÔTEL", '#fff6e2']], y: 1330, t: 225 }, { m: [['HANTÉ', '#ff2b36']], y: 1640, t: 290 }];
 const html = `<style>@font-face{font-family:B;src:url(${b('police/bangers.woff2', 'font/woff2')})}@font-face{font-family:M;src:url(${b('police/Montserrat-800-normal.ttf', 'font/ttf')})}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#000}
 img,canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}img{filter:saturate(1.15) contrast(1.10) brightness(1.06)}.o{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(8,4,26,.55) 63%,rgba(8,4,26,.80) 86%,rgba(8,4,26,.94))}</style>
 <img src="${b('build/preview/t096.50.png', 'image/png')}"><div class=o></div><canvas width=1080 height=1920></canvas>`;

@@ -1,3 +1,3 @@
 # Temps scène = temps vidéo.
-FIN = 106.8
+FIN = 89.4
 vers = lambda t: t

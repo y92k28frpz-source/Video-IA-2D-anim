@@ -1,4 +1,4 @@
-# Son de l'épisode 4 « Slimini » (synthèse + voix) : python3 son.py sortie.wav bus.npy
+# Son de l'épisode 5 « Miraculix » (synthèse + voix) : python3 son.py sortie.wav bus.npy
 import sys
 from montage import vers, FIN
 D9 = FIN; src = open('../_test-baston/son.py').read(); exec(src[:src.index('# musique')].replace('D = 31.2', f'D = {D9}')); exec(src[src.index('def crac('):src.index('crac(.13')]); rz = np.random.default_rng(3); exec(src[src.index('def eclairs('):src.index('eclairs(14.0')])
@@ -53,20 +53,19 @@ def sable(a, d, g=.6): x = u(d); pose(br(d, 700, 8000)[:len(x)] * np.sin(np.pi *
 def debris(a, n=9, g=.5): [pose(boum(rng.uniform(60, 130), .2, 20) + .7 * br(.2, 150, 2500) * np.exp(-u(.2) * 24), a + rng.exponential(.18), g) for _ in range(n)]
 def pouf_(a, g=.5): pose(br(.30, 200, 3500) * np.exp(-u(.30) * 14), a, g); pose(boum(110, .14, 24), a, g * .8)
 def aura_(a, b, g=.13): ambiance(a, b, lambda d: (br(d, 90, 900)[:int(d * R)] + .5 * br(d, 1500, 6000)[:int(d * R)]) * g * (.75 + .25 * np.sin(2 * np.pi * 9 * u(d)[:int(d * R)])))
-for c in (2.1, 4.0, 5.4, 7.45, 10.1, 14.4, 18.6, 21.4, 25.9, 29.1, 32.4, 34.7, 37.1, 40.1, 41.6, 46.7, 50.4, 51.5, 53.9, 55.3, 58.0, 58.9, 61.7, 66.05, 68.2, 71.9, 79.2, 81.3): fouet(c, .20)
+for c in (3.3, 5.7, 9.4, 14.0, 16.35, 17.67, 21.5, 24.42, 25.6, 30.4, 32.35, 34.0, 35.35, 39.65, 40.75, 42.6, 49.65, 51.0, 53.05, 56.2, 65.4, 72.7, 76.7, 81.85): fouet(c, .20)
 def ding(a, g=.2): x = u(1.); pose(sum(np.sin(2 * np.pi * f * x) * np.exp(-x * q) for f, q in ((2217, 4), (4434, 6), (6100, 9))), a, g)
 # le public : rumeur continue + clameurs
 def clameur(a, b, g=.3, d0=.12): ambiance(a, b, lambda d: (br(d, 350, 1500)[:int(d * R)] + .55 * br(d, 1500, 4200)[:int(d * R)]) * g * np.minimum(1, u(d)[:int(d * R)] / d0) * (.72 + .16 * np.sin(2 * np.pi * 2.7 * u(d)[:int(d * R)]) + .12 * np.sin(2 * np.pi * 5.3 * u(d)[:int(d * R)])))
 def sifflet(a, g=.05, f=2300): x = u(.55); pose(np.sin(2 * np.pi * np.cumsum(f + 500 * np.sin(np.pi * x / .55) ** 2) / R) * np.sin(np.pi * x / .55) ** .7, a, g)
 def claps(a, b, bt=60 / 98, g=.20): [pose(sum(np.pad(br(.05, 900, 5200) * np.exp(-u(.05) * 70), (int(rng.uniform(0, .03) * R), 0))[:int(.05 * R)] for _ in range(6)), x, g) for x in np.arange(a, b, bt)]
 def H(nom, at, g=1.25, e=14, salle_=0): v = voix(nom); dire(rev(v, .7, .12) if salle_ else v, at, g, e)
-VX = dict(s01=.25, h01=4.35, s02=5.5, h02=7.6, h03=10.45, s03=14.5, s04=18.7, h04=21.5, h05=23.55, s05=25.95, h06=29.2, j01=32.5, h07=34.8, s06=37.12, h08=40.25, s07=41.65, h09=46.75, s08=51.55, h10=53.95, s09=55.4, h11=58.12, s10=58.95, s11=61.75, h12=66.2, s12=68.25, h13=72.0, s13=75.75, j02=79.55, h14=83.65, h15=86.5)
-FO = dict(h02=1.45, h04=1.45, h05=1.45, h06=1.4, h09=1.5, h12=1.5, h13=1.7, s03=1.35, s04=1.35, s07=1.4, s11=1.4, s12=1.4, s13=1.7, h15=1.5)
-def tele_voix(v): y = bp(v, 280, 5200); return .35 * v + .8 * y      # la voix qui sort du poste
+VX = dict(h00=.05, p01=2.1, h01=3.45, p02=5.8, h02=9.5, p03=14.05, h03=16.4, p04=17.72, h04=20.78, p05=22.0, h05=25.65, h06=28.98, c01=32.4, m01=34.05, h07=37.3, v01=39.7, h08=40.8, h09=43.1, v02=46.6, c02=49.7, h10=51.05, h11=53.1, h12=56.25, m02=63.3, h13=65.45, p06=71.35, h14=72.75, p07=76.75, p08=78.95, h15=82.55)
+FO = dict(h00=1.1, h01=1.45, h04=1.45, h06=1.4, h07=1.5, h09=1.8, v02=1.3, h10=1.4, h12=1.4, h14=1.4, h15=1.5, c01=1.35, m01=1.35)
 for nom, at in VX.items():
-    if nom in ('s01', 's02'): dire(tele_voix(voix(nom)), at, 1.4, 14)
-    elif nom == 's07': dire(rev(voix(nom), 1.4, .28), at, FO[nom], 14)
-    else: H(nom, at, FO.get(nom, 1.3), 14, at > 12.6)
+    if nom in ('h00', 'h09'): dire(rev(voix(nom), 1.4, .28), at, FO[nom], 14)
+    elif nom == 'v02': v = voix(nom); dire(rev(v * np.linspace(1, .25, len(v)), 1.8, .5), at, 1.3, 14)
+    else: H(nom, at, FO.get(nom, 1.3), 14, 30.4 < at < 69.8)
 # --- la maison : craquements, coeur, boîte à musique, souffle
 def grince(a, d=.7, g=.16, f0=310): x = u(d); w = 2 * np.pi * np.cumsum(f0 * (1 + .35 * np.sin(2 * np.pi * 1.3 * x) + .05 * np.sin(2 * np.pi * 31 * x))) / R; pose(np.sign(np.sin(w)) * .5 * (.5 + .5 * np.sin(2 * np.pi * 47 * x)) * np.sin(np.pi * x / d) ** .8, a, g)
 def plancher(a, g=.35): pose(boum(95, .16, 22), a, g); crac(a + .02, g * .25)
@@ -92,29 +91,31 @@ def rires(a, d=1.2, g=.16):      # le public du plateau rit
 def oh_(a, d=1.0, g=.10): [pose(sum(np.sin(2 * np.pi * f * h_ * u(d) * (1 + .05 * np.sin(np.pi * u(d) / d))) * q_ for h_, q_ in ((1, 1), (2, .7), (3, .5), (4, .2))) * np.sin(np.pi * u(d) / d) ** .8, a + rz.uniform(0, .1), g * .25) for f in rz.uniform(150, 390, 9)]
 def larsen(a, d, g=.10, f=2900): x = u(d); pose(np.sin(2 * np.pi * np.cumsum(f * (1 + .10 * x / d + .01 * np.sin(2 * np.pi * 7 * x))) / R) * np.minimum(1, x / .2) * np.minimum(1, (d - x) / .05), a, g)
 def note_(a, m, d=.5, g=.1): x = u(d); f = 440 * 2 ** ((m - 69) / 12); pose(sum(np.sin(2 * np.pi * f * h_ * x) * q_ for h_, q_ in ((1, 1), (2, .5), (3, .3))) * np.minimum(1, x / .01) * np.exp(-x * 3.5), a, g)
-# --- SCENE 1 : chez Hasni
-tele_(.02, .7); ambiance(0, 4.0, lambda d: neige_(d) * .010); ambiance(5.4, 7.45, lambda d: neige_(d) * .010); [note_(.05 + i * .12, m, .5, .10) for i, m in enumerate((74, 78, 81))]
-tissu_(4.15, .35); pose(boum(420, .05, 60), 4.9, .3); tissu_(7.55, .7); bois_(7.62, .7); fouet(7.75, .5, .26); pose(boum(260, .1, 30), 7.80, .6); plancher(8.8, .5); fouet(8.95, .5, .26)
-fouet(10.30, .45, .26); ding(10.55, .16); montee(10.95, .78, .42, 80, 1400); aura_(10.95, 11.74, .16); eclairs(11.0, 11.7, 8, .22); tele_(11.75, 1.8); pose(br(.45, 2200, 12000) * np.exp(-u(.45) * 8), 11.75, .9)
-# --- SCENE 2 : le plateau, BOUM
-clameur(12.0, 12.56, .10); montee(12.15, .40, .22, 300, 2400); tele_(12.60, 1.6); frappe(12.61, 34, 3.4); cogne(12.62, 28, 3.4); tonnerre(12.64, 1.8, 1.8); debris(12.8, 8, .4); pose(br(1.0, 60, 2200) * np.exp(-u(1.0) * 4.5), 12.61, 1.3); oh_(12.85, 1.2, .5); aura_(12.7, 14.4, .10); souffle(13.3, 14.4, .10); battement(13.75, .6)
-clameur(14.45, 18.5, .10, .5); sifflet(16.3); [pose(boum(120, .12, 28), a, .55) for a in np.arange(14.9, 16.4, .35)]; [(pose(boum(105, .1, 30), a, .75), tissu_(a, .12)) for a in np.arange(16.45, 18.1, .2095)]; claps(16.4, 18.5, .21, .10)
-tissu_(18.65, .4); [pose(br(.07, 2500, 8000) * np.sin(np.pi * u(.07) / .07), a, .16) for a in np.arange(18.9, 20.1, .157)]; note_(20.40, 50, .5, .22); note_(20.85, 45, .7, .22); pose(boum(420, .05, 60), 20.92, .3)
-fouet(21.52, .55, .26); pose(boum(90, .3, 10), 22.85, .7); oh_(23.05, .5, .35); fouet(23.6, .4, .26); fouet(24.6, .35, .26); tissu_(26.8, .3); rires(27.7, 1.2, .14); tissu_(27.75, .4); fouet(30.05, .5, .26); plancher(31.2, .5); bois_(31.35, .6); pouf_(31.36, .5); tissu_(31.0, .4); rires(31.5, .8, .12)
-# --- SCENE 3 : le face-à-face
-fouet(34.85, .5, .26); pose(boum(420, .05, 60), 35.95, .3); oh_(37.0, .5, .22); clameur(37.1, 40.1, .03, .4); fouet(40.6, .3, .26)
-larsen(41.62, .5, .05); clameur(41.7, 46.5, .05, .6); verre_(43.35, .30, 10); [crac(a, .35) for a in (44.0, 44.12, 44.9)]; larsen(45.3, 1.35, .13); verre_(46.45, .8, 26); tele_(46.62, .8)
-eclairs(46.75, 47.3, 3, .06); fouet(48.1, .4, .26); [pose(boum(420, .05, 60), a, .2) for a in (48.95, 49.15, 49.35)]; rires(50.45, 1.0, .30); rires(50.7, .7, .2); fouet(51.6, .25, .26); tissu_(52.0, .2); rires(53.25, .6, .12); pose(boum(260, .08, 40), 54.0, .5); note_(54.95, 48, .4, .16)
-# --- SCENE 4 : la tendance
-fouet(55.7, .5, .26); ding(55.9, .20); rires(57.95, .1, .05); pose(boum(260, .08, 40), 58.72, .4); [(pose(br(.03, 1500, 7000), a, .22), pose(boum(900, .03, 80), a, .15)) for a in (59.2, 59.55, 59.9, 60.2)]; pose(boum(420, .05, 60), 60.72, .4); plancher(60.75, .4); [ding(a, .10) for a in (60.95, 61.2, 61.45)]
-[ding(a, .05) for a in (62.3, 62.9, 63.5, 64.1)]; clameur(61.7, 64.55, .05, .3); claps(61.75, 64.4, 60 / 98, .16)
-souffle(64.6, 66.05, .07); battement(64.85, 1.0); battement(65.5, 1.1); [note_(65.05 + i * .13, m, .3, .06) for i, m in enumerate((60, 59))]; fouet(66.7, .6, .28); oh_(68.0, .4, .3); claps(68.3, 69.9, 60 / 98, .14); plancher(69.2, .4)
-montee(70.4, 1.4, .24, 60, 340); eclairs(70.9, 71.85, 7, .14); pose(boum(48, .5, 7), 70.55, 1.0); drone(70.2, 75.2, (26, 33, 38), .040)
-aura_(71.9, 75.24, .14); eclairs(72.0, 75.1, 18, .20); tele_(72.70, 1.3); cogne(72.70, 34, 2.2); tonnerre(72.72, 1.2, 1.8); debris(73.9, 10, .4); montee(73.9, 1.32, .62, 60, 1500); pose(br(1.4, 30, 180) * np.sin(np.pi * u(1.4) / 1.4) ** .7, 73.85, 1.3)
-frappe(75.40, 28, 4.2); cogne(75.41, 24, 3.8); laser(75.40, .9, 1800, 90, .8); tonnerre(75.42, 2.0, 1.8); ambiance(75.40, 77.00, lambda d: (br(d, 50, 700)[:int(d * R)] + .5 * br(d, 1200, 7000)[:int(d * R)]) * .42 * (.8 + .2 * np.sign(np.sin(2 * np.pi * 27 * u(d)[:int(d * R)]))))
-frappe(76.92, 26, 4.2); cogne(76.93, 22, 4.2); bois_(76.94, 2.6); debris(76.98, 24, 1.0); verre_(77.0, .5); pose(br(1.8, 40, 2000) * np.exp(-u(1.8) * 3), 76.92, 1.7); debris(77.7, 7, .3); ding(78.40, .34); souffle(77.7, 79.2, .08)
-# --- SCENE 5 : la signature
-debris(79.3, 3, .14); tissu_(81.5, .35); pose(boum(420, .05, 60), 82.05, .35); tissu_(82.6, .3); fouet(83.55, .25, .26); fouet(86.0, .4, .4); ding(87.84, .36); tele_(88.78, .9); cogne(88.78, 40, 1.4)
+def roucoule(a, g=.22, f=300, n=3): [pose(rev(np.sin(2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(np.pi * u(.24) / .24))) / R) * (.55 + .45 * np.sin(2 * np.pi * 27 * u(.24))) * np.sin(np.pi * u(.24) / .24) ** .8, .5, .2), a + k_ * .23, g) for k_ in range(n)]
+def monstre(a, d=.8, g=.4): x = u(d); w = 2 * np.pi * np.cumsum(120 * (1 + .5 * np.sin(np.pi * x / d))) / R; pose(rev(np.tanh(1.6 * (np.sin(w) + .6 * np.sin(2.02 * w) + .5 * br(d, 300, 3000)[:len(x)])) * (.55 + .45 * np.sin(2 * np.pi * 23 * x)) * np.sin(np.pi * x / d) ** .6, 1.4, .35), a, g)
+def ailes_(a, b, g=.4, e=.35): [pose(br(.22, 120, 1600) * np.sin(np.pi * u(.22) / .22) ** 2, x, g) for x in np.arange(a, b, e)]
+def zzz(a, b, g=.03, f=560): ambiance(a, b, lambda d: g * np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + .05 * np.sin(2 * np.pi * 4.3 * u(d)) + .03 * np.sin(2 * np.pi * 9.1 * u(d)))) / R)) * (.7 + .3 * np.sin(2 * np.pi * 6 * u(d))))
+def boom_tp(a, g=1.): tele_(a, 1.8 * g); frappe(a + .01, 38, 2.4 * g); pose(br(.45, 2200, 12000) * np.exp(-u(.45) * 8), a, .7 * g)
+rien = 0
+# --- SCENE 1 : le studio
+ding(.02, .08); tissu_(3.35, .4); pose(boum(420, .05, 60), 3.62, .45); tissu_(5.0, .2); fouet(7.7, .3, .26); fouet(11.35, .35, .26); tissu_(13.15, .35); pose(boum(420, .05, 60), 13.45, .35); fouet(14.2, .25, .26); tissu_(16.5, .3); note_(20.95, 74, .4, .06)
+# --- SCENE 2 : Netflouz
+pose(boum(520, .05, 60), 21.62, .5); tele_(21.72, .5); [note_(21.75 + i * .09, m, .7, .09) for i, m in enumerate((57, 64, 69))]; [pose(boum(620, .04, 70), a, .4) for a in (22.55, 22.8)]; [note_(23.30 + i * .07, m, .8, .08) for i, m in enumerate((69, 73, 76, 81))]; ding(23.55, .12); fouet(24.55, .3, .26)
+fouet(28.0, .35, .26); fouet(28.80, .45, .26); ding(28.95, .16); montee(28.98, .64, .35, 80, 1400); aura_(28.95, 29.64, .15); eclairs(29.0, 29.6, 7, .2); boom_tp(29.64)
+# --- SCENE 3 : les toits de Paname
+souffle(30.4, 42.6, .05); ailes_(30.4, 31.15, .8); monstre(30.55, .6, .5); frappe(31.18, 30, 3.2); tonnerre(31.2, 1.2, 1.4); debris(31.3, 12, .6); monstre(31.38, .85, .45); ailes_(32.4, 34, .22, .5); [plancher(a, .25) for a in (32.5, 33.2, 34.2, 34.9)]; debris(33.4, 4, .2)
+zzz(35.35, 36.5, .035); [pose(bp(np.sign(np.sin(2 * np.pi * (250 - 9 * i_) * u(.10))) * .4 + rz.standard_normal(len(u(.10))) * .35, 350, 3000) * np.sin(np.pi * u(.10) / .10) ** 2, 35.45 + i_ * .15, .26) for i_ in range(6)]
+boom_tp(36.80, 1.2); debris(36.95, 6, .3); zzz(39.65, 40.72, .022); fouet(39.8, .35, .26); fouet(40.85, .4, .26); tissu_(41.8, .3); roucoule(38.35, .06, 210, 2)
+montee(42.85, 1.1, .26, 60, 340); eclairs(42.9, 43.9, 10, .16); pose(boum(48, .5, 7), 42.8, 1.0); drone(42.7, 45.1, (26, 33, 38), .035); aura_(43.05, 45.1, .13); cogne(43.08, 34, 1.6); eclairs(43.95, 45.05, 14, .18); montee(43.95, 1.15, .5, 60, 1500); debris(44.0, 8, .35); pose(br(1.1, 30, 180) * np.sin(np.pi * u(1.1) / 1.1) ** .7, 44.0, 1.2)
+frappe(45.13, 28, 3.8); cogne(45.14, 24, 3.4); laser(45.13, .9, 1800, 90, .8); tonnerre(45.15, 1.6, 1.8); ambiance(45.13, 46.62, lambda d: (br(d, 50, 700)[:int(d * R)] + .5 * br(d, 1200, 7000)[:int(d * R)]) * .36 * (.8 + .2 * np.sign(np.sin(2 * np.pi * 27 * u(d)[:int(d * R)])))); monstre(45.5, .7, .3)
+frappe(46.60, 26, 3.8); cogne(46.61, 22, 3.8); debris(46.66, 20, .9); pose(br(1.4, 40, 2000) * np.exp(-u(1.4) * 3), 46.6, 1.3); x_ = u(1.3); pose(np.sin(2 * np.pi * np.cumsum(1500 - 900 * x_ / 1.3) / R) * np.sin(np.pi * x_ / 1.3) ** .6, 46.85, .07); ding(48.05, .30)
+pouf_(48.22, .4); ailes_(48.3, 48.9, .16, .10); pose(boum(200, .08, 30), 48.88, .4); roucoule(49.02, .20, 330, 2); roucoule(49.35, .16, 350, 1)
+# --- les masques, le bisou
+fouet(51.1, .3, .26); fouet(53.15, .35, .26); tissu_(55.0, .3); tissu_(55.28, .6); [ding(55.34 + i * .09, .13) for i in range(3)]; souffle(49.6, 69.3, .035); fouet(56.3, .4, .26)
+tissu_(60.3, .2); battement(60.5, .5); battement(61.05, .6); battement(61.55, .7); pose(br(.06, 1800, 6000) * np.sin(np.pi * u(.06) / .06) ** 2, 62.03, .55); pose(boum(700, .05, 50), 62.06, .45); [note_(62.12 + i * .09, m, .9, .08) for i, m in enumerate((76, 81, 85, 88))]; ding(62.15, .16)
+tissu_(63.5, .2); fouet(66.5, .3, .26); fouet(68.0, .3, .26); fouet(68.85, .4, .26); montee(68.9, .42, .28, 80, 1400); boom_tp(69.34); roucoule(69.52, .18, 330, 1)
+# --- SCENE 4 : retour au studio
+boom_tp(70.22, 1.1); fouet(75.4, .25, .26); tissu_(76.85, .3); fouet(79.05, .35, .4); fouet(82.0, .3, .4); ding(83.95, .36); tele_(85.04, .9); cogne(85.04, 40, 1.4)
 M = np.tanh(M * 1.05); B = mixe(M, V, K); X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((X * 32767).astype(np.int16).tobytes())

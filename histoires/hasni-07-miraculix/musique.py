@@ -1,9 +1,10 @@
 # Musique de « Miraculix » : raï original (rai.py) calé sur le montage. python3 musique.py sons.wav bus.npy sortie.wav [musique.wav]
-from montage import FIN
+from montage import FIN, ACC
 from rai import rendu, ecrit, R, MES
 import sys, wave, numpy as np
 n = int(FIN * R); t = np.arange(n) / R; X = np.zeros((n, 2))
-def place(a, b, en, sec, d0=.01, g=1.): L = b - a; Y = rendu([(0, L, en, sec)] if isinstance(sec, str) else sec, L + 1.2)[:int(L * R)]; m = int(d0 * R); Y[:m] *= np.linspace(0, 1, m)[:, None]; e = int(.02 * R); Y[-e:] *= np.linspace(1, 0, e)[:, None]; i = int(a * R); m = min(len(Y), n - i); X[i:i + m] += Y[:m] * g
+def place(a, b, en, sec, d0=.01, g=1.): L = b - a; Y = rendu([(0, L, en, sec)] if isinstance(sec, str) else sec, L + 1.2)[:int(L * R)]; m = int(d0 * R); Y[:m] *= np.linspace(0, 1, m)[:, None]; e = int(.02 * R); Y[-e:] *= np.linspace(1, 0, e)[:, None]; i = int((a + ACC) * R); m = min(len(Y), n - i); X[i:i + m] += Y[:m] * g
+place(-4.4, -.02, 1., 'B', .02)
 place(0, 21.5, .4, 'A', .1)
 place(21.5, 29.7, .5, 'A', .1)
 place(30.4, 36.8, .9, 'B', .05)
@@ -12,8 +13,8 @@ place(43.9, 48.2, 1., 'B', .02)
 place(48.2, 60.1, .5, 'A', .2)
 place(60.1, 69.4, .4, 'A', .2)
 place(70.2, 84.95, .6, 'A', .1)
-NIV = [(0, .11), (1.9, .11), (2.2, .075), (13.2, .075), (13.6, .09), (14.0, .08), (21.4, .075), (21.6, .045), (23.2, .05), (24.4, .075), (28.9, .07), (29.7, .05), (30.4, .10), (32.2, .09), (36.6, .09), (36.9, .05), (37.5, .08), (42.6, .08), (43.6, .08), (45.1, .10), (46.6, .11), (48.2, .06), (49.6, .075), (60.1, .075), (61.4, .09), (62.0, .10), (63.2, .09), (68.8, .08), (69.4, .04), (70.2, .05), (70.7, .08), (81.8, .08), (83.8, .10), (84.3, .14), (85.0, .14), (85.05, 0), (85.2, 0)]
-niv = np.interp(t, *zip(*NIV))
+NIV = [(-4.4, .09), (-3.5, .09), (-3.4, .03), (-3.0, .08), (-.5, .10), (-.42, .02), (-.03, .02), (0, .11), (1.9, .11), (2.2, .075), (13.2, .075), (13.6, .09), (14.0, .08), (21.4, .075), (21.6, .045), (23.2, .05), (24.4, .075), (28.9, .07), (29.7, .05), (30.4, .10), (32.2, .09), (36.6, .09), (36.9, .05), (37.5, .08), (42.6, .08), (43.6, .08), (45.1, .10), (46.6, .11), (48.2, .06), (49.6, .075), (60.1, .075), (61.4, .09), (62.0, .10), (63.2, .09), (68.8, .08), (69.4, .04), (70.2, .05), (70.7, .08), (81.8, .08), (83.8, .10), (84.3, .14), (85.0, .14), (85.05, 0), (85.2, 0)]
+niv = np.interp(t - ACC, *zip(*NIV))
 def rms(x, s): m = int(s * R); c = np.cumsum(np.r_[0, (x ** 2).mean(1)]); i = np.arange(n); a, b = np.maximum(0, i - m // 2), np.minimum(n, i + m // 2); return np.sqrt((c[b] - c[a]) / (b - a) + 1e-10)
 X *= (niv / np.maximum(rms(X, 1.2), .02))[:, None]; X = np.tanh(X * 1.6) / 1.6
 # plus bas sous les voix (moins quand il chante)
@@ -21,6 +22,6 @@ Q = np.load(sys.argv[2]); K = np.repeat(Q[2], 4)[:n]; K = np.pad(K, (0, n - len(
 for v in g: y += (v - y) * (.4 if v < y else .06); o.append(y)
 X *= np.interp(np.arange(n), np.arange(len(o)) * q, o)[:, None]
 w = wave.open(sys.argv[1]); s = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; s = np.pad(s, (0, max(0, n - len(s))))[:n]
-sil = np.where((t > 43.80) & (t < 43.90), .03, 1); s = s * sil; X *= sil[:, None]       # silence net avant KARANTIKA
+sil = np.where((t - ACC > 43.80) & (t - ACC < 43.90), .03, 1); s = s * sil; X *= sil[:, None]       # silence net avant KARANTIKA
 Y = s[:, None] * .97 + X; Y[-3000:] *= np.linspace(1, 0, 3000)[:, None]; MU = float(__import__('os').environ.get('MUSIQUE', 1)); Y = Y if MU else s[:, None] * np.ones(2) * .97; ecrit(sys.argv[3], Y / max(1, np.abs(Y).max()))
 if len(sys.argv) > 4: ecrit(sys.argv[4], X)

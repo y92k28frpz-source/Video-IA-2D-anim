@@ -4,7 +4,10 @@ import sys, re
 from montage import vers
 BAS = 1560
 # (n = narrateur, p = personnage ; début ; fin ; hauteur ; texte, *mot* = rouge, / = retour à la ligne)
-T = [('p', 2.12, 3.28, 1660, '{\\fs104}*HASNIIIII !*'),
+T = [('p', -4.28, -3.50, 1660, '{\\fs104}*YALLAH !*'),
+ ('p', -2.43, -1.17, 1660, '{\\fs104}*HARSSEH ! HARSSEH !*'),
+ ('p', -1.15, -.12, 1660, 'C’est quoi/ce *cirque* ?!'),
+ ('p', 2.12, 3.28, 1660, '{\\fs104}*HASNIIIII !*'),
  ('p', 3.47, 4.72, 1660, '{\\fs104}*HARSSEH ! HARSSEH !*'),
  ('p', 4.74, 5.65, 1660, 'Qu’est-ce t’as/*encore* ?!'),
  ('p', 5.82, 7.45, 1660, 'Hahaha ! Mais c’est/*incroyable* !'),
@@ -65,5 +68,9 @@ def ev(p, a, b, y, x):
     L = x.split('/'); r = lambda v: re.sub(r'\*(.+?)\*', r'{\\c&H4B2DFF&}\1{\\c&HFFFFFF&}', v).replace(' !', '\\h!').replace(' ?', '\\h?')
     return [x_.replace('∗', '•') for x_ in [f'Dialogue: 0,{h(a)},{h(b)},{"N" if p == "n" else "P"},,0,0,0,,{{\\pos(540,{y + (i - (len(L) - 1) / 2) * PAS:.0f})}}' + r(v) for i, v in enumerate(L)]]
 out = [e for q in sorted(T, key=lambda q: q[1]) for e in ev(q[0], vers(q[1]), vers(q[1]) + q[2] - q[1], *q[3:])]
+# grands titres : accroche et retour en arrière
+out += [f'Dialogue: 1,{h(a)},{h(b)},T,,0,0,0,,{{\\pos(540,{y}){an}}}{x}' for a, b, y, x, an in [
+  (0, 3.35, 300, '{\\fs130}IL RENTRE DANS', ''), (0, 3.35, 440, '{\\fs165\\c&H4B2DFF&}LA TÉLÉ ?!', ''),
+  (4.43, 6.35, 1330, '{\\fs260\\c&H3CC2FF&}2H', '\\fscx40\\fscy40\\t(0,130,\\fscx112\\fscy112)\\t(130,210,\\fscx100\\fscy100)'), (4.43, 6.35, 1530, '{\\fs180}PLUS TÔT…', '\\fscx40\\fscy40\\t(0,130,\\fscx112\\fscy112)\\t(130,210,\\fscx100\\fscy100)')]]
 st = lambda n, f: f'Style: {n},{f},{FS},&H00FFFFFF,&H00FFFFFF,&H000A0508,&H000A0508,0,0,0,0,100,100,-1,0,1,5,3,5,40,60,0,1'
-open(sys.argv[1], 'w').write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n' + st('N', 'SousTitreItal') + '\n' + st('P', 'SousTitre') + '\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n' + '\n'.join(out) + '\n')
+open(sys.argv[1], 'w').write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n' + st('N', 'SousTitreItal') + '\n' + st('P', 'SousTitre') + '\nStyle: T,Bangers,150,&H00FFFFFF,&H00FFFFFF,&H00140608,&H00140608,0,0,0,0,100,100,1,0,1,11,6,5,40,40,0,1' + '\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n' + '\n'.join(out) + '\n')

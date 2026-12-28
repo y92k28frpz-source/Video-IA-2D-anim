@@ -60,9 +60,10 @@ def clameur(a, b, g=.3, d0=.12): ambiance(a, b, lambda d: (br(d, 350, 1500)[:int
 def sifflet(a, g=.05, f=2300): x = u(.55); pose(np.sin(2 * np.pi * np.cumsum(f + 500 * np.sin(np.pi * x / .55) ** 2) / R) * np.sin(np.pi * x / .55) ** .7, a, g)
 def claps(a, b, bt=60 / 98, g=.20): [pose(sum(np.pad(br(.05, 900, 5200) * np.exp(-u(.05) * 70), (int(rng.uniform(0, .03) * R), 0))[:int(.05 * R)] for _ in range(6)), x, g) for x in np.arange(a, b, bt)]
 def H(nom, at, g=1.25, e=14, salle_=0): v = voix(nom); dire(rev(v, .7, .12) if salle_ else v, at, g, e)
-VX = dict(h00=.05, p01=2.1, h01=3.45, p02=5.8, h02=9.5, p03=14.05, h03=16.4, p04=17.72, h04=20.78, p05=22.0, h05=25.65, h06=28.98, c01=32.4, m01=34.05, h07=37.3, v01=39.7, h08=40.8, h09=43.1, v02=46.6, c02=49.7, h10=51.05, h11=53.1, h12=56.25, m02=63.3, h13=65.45, p06=71.35, h14=72.75, p07=76.75, p08=78.95, h15=82.55)
-FO = dict(h00=1.1, h01=1.45, h04=1.45, h06=1.4, h07=1.5, h09=1.8, v02=1.3, h10=1.4, h12=1.4, h14=1.4, h15=1.5, c01=1.35, m01=1.35)
+VX = dict(h06b=-4.30, h07b=-2.45, h00=.05, p01=2.1, h01=3.45, p02=5.8, h02=9.5, p03=14.05, h03=16.4, p04=17.72, h04=20.78, p05=22.0, h05=25.65, h06=28.98, c01=32.4, m01=34.05, h07=37.3, v01=39.7, h08=40.8, h09=43.1, v02=46.6, c02=49.7, h10=51.05, h11=53.1, h12=56.25, m02=63.3, h13=65.45, p06=71.35, h14=72.75, p07=76.75, p08=78.95, h15=82.55)
+FO = dict(h06b=1.6, h07b=1.5, h00=1.1, h01=1.45, h04=1.45, h06=1.4, h07=1.5, h09=1.8, v02=1.3, h10=1.4, h12=1.4, h14=1.4, h15=1.5, c01=1.35, m01=1.35)
 for nom, at in VX.items():
+    if nom[-1] == 'b': dire(rev(voix(nom[:3]), .9, .16), at, FO[nom], 14); continue
     if nom in ('h00', 'h09'): dire(rev(voix(nom), 1.4, .28), at, FO[nom], 14)
     elif nom == 'v02': v = voix(nom); dire(rev(v * np.linspace(1, .25, len(v)), 1.8, .5), at, 1.3, 14)
     else: H(nom, at, FO.get(nom, 1.3), 14, 30.4 < at < 69.8)
@@ -97,6 +98,9 @@ def ailes_(a, b, g=.4, e=.35): [pose(br(.22, 120, 1600) * np.sin(np.pi * u(.22) 
 def zzz(a, b, g=.03, f=560): ambiance(a, b, lambda d: g * np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + .05 * np.sin(2 * np.pi * 4.3 * u(d)) + .03 * np.sin(2 * np.pi * 9.1 * u(d)))) / R)) * (.7 + .3 * np.sin(2 * np.pi * 6 * u(d))))
 def boom_tp(a, g=1.): tele_(a, 1.8 * g); frappe(a + .01, 38, 2.4 * g); pose(br(.45, 2200, 12000) * np.exp(-u(.45) * 8), a, .7 * g)
 rien = 0
+# --- ACCROCHE (temps négatifs) : téléportation, pigeon géant, retour en arrière
+frappe(-4.39, 40, 1.8); aura_(-4.4, -3.48, .22); eclairs(-4.38, -3.5, 14, .24); montee(-4.35, .86, .5, 90, 1700); boom_tp(-3.46, 1.2); boom_tp(-3.00, 1.3); debris(-2.8, 10, .45); monstre(-2.85, .75, .5); ailes_(-2.9, -.1, .30, .42); souffle(-3.1, -.05, .06)
+x_ = u(.42); f_ = (x_ / .42) ** 2; pose(br(.42, 400, 9000)[:len(x_)] * f_, -.44, .5); pose(np.sin(2 * np.pi * np.cumsum(300 + 2600 * f_) / R) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 24 * x_))) * x_ / .42, -.44, .14); pose(boum(60, .6, 7), -.01, 1.3)
 # --- SCENE 1 : le studio
 ding(.02, .08); tissu_(3.35, .4); pose(boum(420, .05, 60), 3.62, .45); tissu_(5.0, .2); fouet(7.7, .3, .26); fouet(11.35, .35, .26); tissu_(13.15, .35); pose(boum(420, .05, 60), 13.45, .35); fouet(14.2, .25, .26); tissu_(16.5, .3); note_(20.95, 74, .4, .06)
 # --- SCENE 2 : Netflouz

@@ -1,0 +1,30 @@
+// Essai réaliste : pose les personnages puis les sort en .glb pour Blender. render(n) : n° de pose ; window.GLB = base64
+import * as Z from '/engine3d/zk3d.js'; import { peinture, V, mel, toile, hasard } from '/engine3d/zk3d_peint.js'; import { hasni } from '/engine3d/zk3d_hasni.js'; import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'; const THREE = Z.THREE;
+export async function build({ canvas }) { const W = Z.makeWorld({ canvas, exposure: 1 }); const P = peinture(W, {}); const A = await hasni(W, P, { tenue: 'oran' });
+  const T = A.vis, cv = T.tex.image, N = cv.width, px = x => (x / .150 * .5 + .5) * N, py = y => (.5 - y / .150 * .5) * N, s = N / .30;
+  const jnoun = () => { const g = cv.getContext('2d'), r = hasard(5); g.save();
+    // peau morte : tout le visage repeint
+    g.fillStyle = '#b9b4ae'; g.fillRect(0, 0, N, N); for (let i = 0; i < 9000; i++) { const x = r() * N, y = r() * N, a = r() * .07; g.fillStyle = r() < .5 ? `rgba(70,60,80,${a})` : `rgba(235,230,220,${a})`; g.beginPath(); g.ellipse(x, y, 2 + r() * 14, 2 + r() * 9, r() * 3, 0, 7); g.fill(); }
+    g.lineCap = 'round'; for (let i = 0; i < 46; i++) { let x = r() * N, y = r() * N, a = r() * 6.3; g.strokeStyle = `rgba(66,58,92,${.10 + r() * .16})`; g.lineWidth = 1 + r() * 3; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { a += (r() - .5) * 1.2; x += Math.cos(a) * 26; y += Math.sin(a) * 26; g.lineTo(x, y); } g.stroke(); }
+    const flou = (x, y, rx, ry, c, a) => { g.save(); g.translate(px(x), py(y)); g.scale(1, ry / rx); const R = rx * s, d = g.createRadialGradient(0, 0, 0, 0, 0, R); d.addColorStop(0, `rgba(${c},${a})`); d.addColorStop(.45, `rgba(${c},${a * .8})`); d.addColorStop(1, `rgba(${c},0)`); g.fillStyle = d; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.restore(); };
+    for (const q of [-1, 1]) { flou(q * .052, .006, .050, .046, '26,14,24', .92); flou(q * .052, .004, .034, .030, '6,2,6', 1); flou(q * .075, -.050, .034, .050, '50,40,56', .55); }
+    // yeux entièrement noirs
+    for (const q of [-1, 1]) { g.fillStyle = '#020103'; g.beginPath(); g.ellipse(px(q * .052), py(.004), .0225 * s, .0165 * s, -q * .16, 0, 7); g.fill(); }
+    // sourcils
+    g.strokeStyle = '#120c12'; for (const q of [-1, 1]) for (let i = 0; i < 90; i++) { const u = r(), x = q * (.026 + u * .058), y = .0355 + .008 * Math.sin(u * 2.6) + (r() - .5) * .007 * (1 - u * .7); g.lineWidth = 1.5 + r() * 2.5; g.beginPath(); g.moveTo(px(x), py(y)); g.lineTo(px(x + q * .008), py(y + .003)); g.stroke(); }
+    // sourire : trop large, dents humaines, gencives, commissures déchirées
+    const L = .066, yb = u => -.058 + .030 * Math.pow(Math.abs(u), 2.1), hb = u => .0165 * Math.pow(Math.max(0, 1 - Math.abs(u) ** 2.6), .6), bord = d => { g.beginPath(); for (let i = 0; i <= 60; i++) { const u = i / 30 - 1; g.lineTo(px(u * L), py(yb(u) + hb(u) * .55 + d)); } for (let i = 60; i >= 0; i--) { const u = i / 30 - 1; g.lineTo(px(u * L), py(yb(u) - hb(u) - d)); } g.closePath(); };
+    g.fillStyle = 'rgba(70,24,34,.75)'; bord(.0032); g.fill(); g.fillStyle = '#0a0204'; bord(0); g.fill(); g.save(); bord(0); g.clip();
+    for (let i = 0; i < 22; i++) { const w0 = 2 / 22, u = -1 + (i + .5) * w0, x0 = u * L, w = w0 * L * .47, ym = yb(u) - hb(u) * .22, t = 205 - 40 * Math.abs(u) - r() * 22; for (const [h, z] of [[hb(u) * .74, 1], [hb(u) * .66, -1]]) { const y1 = ym + z * h * .53, d = g.createLinearGradient(0, py(y1 + z * h * .5), 0, py(y1 - z * h * .5)); d.addColorStop(0, `rgb(${t * .55 | 0},${t * .36 | 0},${t * .30 | 0})`); d.addColorStop(.35, `rgb(${t | 0},${t * .90 | 0},${t * .70 | 0})`); d.addColorStop(1, `rgb(${t * .95 | 0},${t * .86 | 0},${t * .68 | 0})`); g.fillStyle = d; g.beginPath(); g.roundRect(px(x0 - w), py(y1 + h * .5), 2 * w * s, h * s, w * s * .55); g.fill(); } }
+    g.restore(); for (const q of [-1, 1]) for (let i = 0; i < 5; i++) { g.strokeStyle = 'rgba(60,40,52,.5)'; g.lineWidth = 3; g.beginPath(); g.arc(px(q * (.030 + i * .004)), py(-.030), (.044 + i * .006) * s, q > 0 ? -.35 : Math.PI + .35 - .9, q > 0 ? .55 : Math.PI + .35); g.stroke(); }
+    g.restore(); T.tex.needsUpdate = true; };
+  const main = (p, c, o) => { p[c] = { ...p[c], pince: 0, ecart: 0, sceau: 0, poche: 0, ...o }; };
+  const pose = n => { const p = A.marche(.3, 0); let v = { seq: [[-9, 'blase']], look: [0, 0] };
+    if (n === 1) { v = { seq: [[-9, 'tiens']], look: [.9, 0] }; p.tete = [0, -.10, .02]; }                 // inquiet, yeux de côté
+    if (n === 2) { p.tete = [.10, 0, .42]; p.buste = [.10, 0, .05]; for (const [c, q] of [['L', -1], ['R', 1]]) main(p, c, { p: [q * .27, .44, .03], c: [q, -.2, -.6], f: [0, -1, .1], m: [-q, 0, .2], pli: .22, ecart: .5 }); }   // le jnoun : tête penchée, bras ballants
+    A.pose(1.35, { ...p, visage: v }, { vent: 0 }); if (n === 2) jnoun(); };
+  window.exporter = async n => { pose(n); W.scene.updateMatrixWorld(true); const S = new THREE.Scene(), M = new Map(); let k = 0;
+    A.root.traverse(m => { if (!m.isMesh || m.material.side === THREE.BackSide) return; for (let q = m; q; q = q.parent) if (!q.visible) return; const o = m.material, u = o.userData.u || {}; if (!M.has(o)) { const t = o.map === T.tex ? 'visage' : '', x = new THREE.MeshStandardMaterial({ color: o.color, map: o.map, side: THREE.DoubleSide, roughness: .7 }); x.name = `${t || 'm' + k++}_${o.color.getHexString()}_L${u.uLu?.value || 0}_M${o.map ? o.map.image.width : 0}`; M.set(o, x); }
+      const g = m.geometry.clone(); g.applyMatrix4(m.matrixWorld); if (m.matrixWorld.determinant() < 0 && g.index) { const I = g.index.array; for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]]; } for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a); const x = new THREE.Mesh(g, M.get(o)); x.name = 'o' + S.children.length; S.add(x); });
+    const b = await new GLTFExporter().parseAsync(S, { binary: true, maxTextureSize: 4096 }), y = new Uint8Array(b); let q = ''; for (let i = 0; i < y.length; i += 32768) q += String.fromCharCode(...y.subarray(i, i + 32768)); return btoa(q); };
+  return { duration: 1, render(t) { W.render(0); } }; }

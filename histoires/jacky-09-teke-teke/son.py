@@ -157,7 +157,7 @@ H('02h', 3.4, 1.5, 15)
 passage(6.2, 7.85); arrive(6.2, .66, .7); klaxon(6.36, .62, .5); pose(br(.03, 1500, 9000), 6.80, .8); trainp(6.80, 7.88, .55); frappe(6.80, 40, .9); N_('03n', 6.3, 1.5)
 ambiance(7.9, 9.6, quai); battement(8.1, .5); course(8.6, 9.5, .22, .10, .22); grince(8.0, .7, .05)
 # --- MINUIT
-ambiance(9.6, 20.0, quai); neon(9.6, 17.6); [pas_(a, .26) for a in np.arange(9.7, 11.3, .42)]; cloche_(9.75, .30, 262.); tic(9.7, 13.2, .10)
+ambiance(9.6, 20.0, quai); neon(9.6, 17.6); [pas_(a, .30) for a in np.arange(9.72, 11.3, .53)]; cloche_(9.75, .30, 262.); tic(9.7, 13.2, .10)
 souffles(11.6, 13.0, .10); [couine(12.2 + .09 * q, .10, .035, 500, 700) for q in range(5)]; tissu(12.4, .5, .08); H('04h', 13.4, 1.5, 15)
 [ongle(a, .5) for a in (15.92, 16.02)]; tissu(16.1, .5, .3); fouet(16.45, .5); frappe(16.58, 58, 1.1); teke_(16.58, 1.); [os_(a, .5) for a in (16.72, 16.9, 17.1)]; ricane(17.0, .16); [goutte(a, .2) for a in (17.2, 17.4)]
 teke_(17.78, .4); teke_(18.0, .5); [(grille_(18.2 + .55 * q, .9), poing_(18.22 + .55 * q, .6 + .25 * q), pose(boum(38, .8, 5), 18.2 + .55 * q, .9)) for q in range(3)]; course(18.28, 18.74, .115, .7, .9); course(18.83, 19.28, .10, .9, 1.2); course(19.38, 19.9, .085, 1.1, 1.6); montee(19.0, .92, .2, 60, 700); grille_(19.94, 1.)
@@ -190,6 +190,9 @@ trainp(46.4, 48.5, .42, .10); hurlement(46.9, 1.4, .09); [poing_(a, .35) for a i
 [grille_(a, .8) for a in (55.40, 55.52, 55.72)]; poing_(55.42, .6); battement(55.15, .8)
 [(souliers(a, a + .01, 1, .5 + 1.0 * q / 6), pose(boum(60, .2, 14), a, .4 + .12 * q)) for q, a in enumerate(np.arange(55.88, 56.92, .19))]; montee(55.9, 1.02, .30, 70, 1200)
 pose(br(.03, 1500, 9000), 56.90, 1.3); cogne(56.90, 30, 2.6); hurlement(56.80, .22, .4); cran(56.97, 1.); teke_(57.12, .8)
+# --- LE JEU DE JACKY : pas traînants, coupes, main qui repousse, tour sur lui-même, épaule époussetée
+[pas_(a, .30) for a in (.18, .71, 1.24)]; [fouet(c, .30, .24) for c in (4.3, 5.1, 14.36, 27.52, 38.0, 39.1, 40.3, 48.6, 49.6)]; [tissu(a, .28, .14) for a in (5.0, 13.45, 14.7, 21.8, 26.55, 39.2, 47.0, 49.7)]
+fouet(26.86, .55, .26); pose(boum(130, .10, 34), 26.86, .5); crisse(40.52, .40, .10); fouet(40.78, .9, .5); tissu(40.55, .6, .34); pas_(41.02, .45); [tissu(48.86 + .185 * q, .13, .26) for q in range(4)]
 GARDE, M = M, np.zeros_like(M)      # grands sursauts : au-dessus de tout, jamais baissés par la voix
 pose(br(.05, 900, 12000) * np.exp(-u(.05) * 40), 24.60, .5); hurlement(24.60, .30, .30); pose(boum(34, .9, 5), 24.60, .6); pose(boum(36, .8, 5), 1.02, .3); pose(boum(30, 1.2, 4), 45.32, .5); pose(boum(36, .8, 5), 56.90, .5); [teke_(a, .28) for a in (.04, .56, 1.10)]
 SUR, M = M, GARDE

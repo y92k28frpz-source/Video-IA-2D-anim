@@ -75,10 +75,18 @@ def ecran(f, e=1.4):
     if CA.get('ec') == f: pass
     else: nn = M['mecran'].node_tree.nodes['Image Texture']; v = nn.image; nn.image = bpy.data.images.load(f, check_existing=False); bpy.data.images.remove(v); CA['ec'] = f
     force('mecran', e)
-def eclairs(L, r=.004):
-    o = G['eclairs']; V = []; F = []
+def eclairs(L, r=.004, vf=None):
+    o = G['eclairs']; V = []; F = []; pc = G['cam'].location; ax = vf - pc if vf else None; CA['drop'] = 0
+    def gene(P):      # éclair collé à la caméra ou devant le visage : on ne le montre pas
+        for i in range(len(P) - 1):
+            for e in (0, .25, .5, .75):
+                d = P[i].lerp(P[i + 1], e) - pc; s_ = d.dot(ax) / ax.length_squared
+                if s_ > .02 and d.length < .80 or .02 < s_ < 1.05 and (d - ax * s_).length < s_ * .27: return True
+        return False
     for a, b, am, q in L:
-        a, b = Vector(a), Vector(b); g = random.Random(q); n = 9; P = [a.lerp(b, i / n) + Vector([g.uniform(-am, am) for _ in range(3)]) * math.sin(i / n * 3.14159 if am else 0) for i in range(n + 1)]; d = (b - a).normalized(); x = d.cross(Vector((.3, .2, .9))).normalized(); y = d.cross(x); j = len(V)
+        a, b = Vector(a), Vector(b); g = random.Random(q); n = 9; P = [a.lerp(b, i / n) + Vector([g.uniform(-am, am) for _ in range(3)]) * math.sin(i / n * 3.14159 if am else 0) for i in range(n + 1)]
+        if ax and gene(P): CA['drop'] += 1; continue
+        d = (b - a).normalized(); x = d.cross(Vector((.3, .2, .9))).normalized(); y = d.cross(x); j = len(V)
         for i, p in enumerate(P): w = r * (1.15 - i / n); V += [p + x * w, p - x * w * .5 + y * w * .87, p - x * w * .5 - y * w * .87]
         F += [(j + i * 3 + c, j + i * 3 + (c + 1) % 3, j + i * 3 + 3 + (c + 1) % 3, j + i * 3 + 3 + c) for i in range(n) for c in range(3)]
     if o is None: me = bpy.data.meshes.new('ec'); o = G['eclairs'] = bpy.data.objects.new('ec', me); decor.col.objects.link(o); me.materials.append(M['trait'])
@@ -202,7 +210,7 @@ def image(n):
         if P == 'E1': lum('cle', 5.5, (-.8, -1.6, 1.9), (0, -2.5, 1.1), FROID); cam(mx((.0, -1.40, 1.06), (0, -1.76, 1.14), k(u, 0, .9)), tuple(hero.hc + Vector((0, 0, .02 * u))), mel(38, 50, u), (0, -2.385, 1.12), 3, .006 * (1 - u) + .012 * g, t)
         elif P == 'E2': a = mel(.45, 2.25, k(u, -.1, 1.0)); r_ = 1.38; e = k(t, 67.3, 68.2); p = (r_ * math.cos(a), -2.5 + r_ * math.sin(a), .66); q = (-.10, -1.72, 1.02); cam(mx(p, q, e), mx((0, -2.5, .92), tuple(hero.hc), e), mel(24, 40, e), (0, -2.4, 1.05), 4, .030, t, .10 * math.sin(t * 1.3))
         elif P == 'F1': cam(mx((-1.05, -1.25, .66), (-.80, -1.45, .74), k(u, 0, 1)), mx((-.10, -2.45, .84), (-.14, -2.42, .86), u), 30, tuple(ml), 4, .022, t); jnoun.o.hide_render = True
-        elif P == 'F2': lum('contre', 4, (.8, -2.3, 1.7), (0, -1.3, 2.0), ROUGE); lum('cle', 3, (-.9, -1.6, 2.5), (0, -1.3, 2.0), FROID); lum('balleL', 30 * pul, (.1, -2.05, 1.1)); hero.o.hide_render = True; [ob(x, False) for x in ('aura', 'aura2', 'balle')]; A = A[:0]; y = jp[0][1]; cam(mx((.06, -2.42, 1.70), (.03, -2.32, 1.80), u), (0, y, jnoun.hc.z - .05), 38, (0, y - .1, jnoun.hc.z), 4, .016, t)
+        elif P == 'F2': lum('contre', 4, (.8, -2.3, 1.7), (0, -1.3, 2.0), ROUGE); lum('cle', 3, (-.9, -1.6, 2.5), (0, -1.3, 2.0), FROID); lum('balleL', 30 * pul, (.1, -2.05, 1.1)); hero.o.hide_render = True; [ob(x, False) for x in ('aura', 'aura2', 'balle', 'etincelles')]; A = A[:0]; y = jp[0][1]; cam(mx((.06, -2.42, 1.70), (.03, -2.32, 1.80), u), (0, y, jnoun.hc.z - .05), 38, (0, y - .1, jnoun.hc.z), 4, .016, t)
         elif P == 'F3': cam(tuple(hero.hc + Vector(mx((-.10, .85, -.02), (-.06, .72, .0), u))), tuple(hero.hc + Vector((0, 0, .02))), 48, (0, -2.385, 1.12), 4, .022, t); jnoun.o.hide_render = True
         elif P == 'F4': cam(mx((1.42, -3.55, 1.02), (1.30, -3.35, 1.08), u), (-.05, -1.45, 1.12), 21, (0, -1.6, 1.1), 6, .05, t, .06); ob('canape', False)
         elif P == 'F5':
@@ -213,7 +221,7 @@ def image(n):
             cam(mx((1.35, 3.05, 1.45), (1.15, 2.95, 1.30), u), (-.15, .3, 1.15), 22, (0, 1.2, 1.2), 7, .05, t, -.08)
         elif P == 'G1':
             h = tt; q = 1 - (1 - lin(h, 0, 1.75)) ** 2; ob('vitre', False); [ob(x, False) for x in ('aura', 'aura2', 'rayon', 'rayon2', 'balle')]; ob('explo', True); R = .15 + 2.6 * q ** 1.6; place('explo', (0, .9, 1.15), (t, t * .7, t * 1.3), R); feu('fexplo', t, 1.5, 1); [lum('rayL%d' % i, 16 * (.3 + q), (0, .9 - R - .15, .6 + i * .4)) for i in range(4)]; vole(G['debris'], h * 1.0, (0, .6, 1.0), 2.6, 1.5, (1, 1.6, .8)); vole(G['eclats'], h * 1.0, (0, .9, 1.4), 3.0, 1.5, (1, 1.6, .8)); [setattr(o_, 'scale', (1, 1, 1)) for o_, _ in G['debris']]; w = k(h, .15, 1.2); place('sapin', (1.25, -1.35 - 1.3 * w, .5 * w), (1.5 * w, .4 * w, 0)); ob('sapin', h < 1.0); place('console', (-.2, .56 - .9 * w, .56 + .8 * w), (2.2 * w, .4 * w, .3 * w)); ob('console', h < 1.3); place('table', (-1.28, -2.42 - .5 * w, .3 * w), (.8 * w, 0, 0)); ob('gu1', False); ob('gu2', False); A = [((0, .9 - R, 1.15), (3.4 * (hz(n + i) - .5), -2.6, 2.4 * hz(n * 3 + i)), .25, n * 13 + i) for i in range(12)]; cam((.12, -4.02, 1.05), (0, .6, 1.12), 21, (0, -1.5, 1.1), 8, .07 + .06 * q, t, .05); sc.view_settings.exposure = mel(.9, .2, k(h, .2, .7)) + 5.6 * k(h, 1.15, 1.8)
-        eclairs(A, .0022)
+        eclairs(A, .0022, hero.hc if vH and not hero.o.hide_render else jnoun.hc if jp else None)
     elif P == 'G3':     # le studio détruit
         ob('ruine', True); neon([0] * 5); gui(0); ecran(noire, 0); nd('brume', 'V').inputs['Density'].default_value = .13; ob('fond', False); force('cad', .12 * (hz(int(t * 9)) > .6)); lum('lune', 150 * k(tt, .15, 1.6), (.35, 3.75, 2.35), (0, -.4, .2), (.40, .62, 1), .9); lum('contre', 10 * k(tt, .15, 1.6), (-1.6, 1.0, 2.4), (.2, -1.6, .2), FROID); lum('fill', 9 * k(tt, .15, 1.6), (-1.2, -3.6, 2.4), (0, 0, .3), FROID); ob('console', True); place('console', (-.35, .35, .30), (.35, .42, .5)); ob('fauteuil', True); place('fauteuil', (.85, -.9, .28), (1.45, .2, .7)); ob('tube1', True); place('tube1', (.4, -.75, 1.75), (.2, 1.0, .3)); ob('camsurv', False); sc.view_settings.exposure = 1.35 - 6 * k(tt, 3.25, 3.75); cam(mx((-.22, -3.75, .92), (-.14, -3.30, .90), u), (.05, .6, .86), 25, (0, -.6, .6), 5, .004, t)
     pc = G['cam'].location
@@ -237,7 +245,9 @@ def rendu():
         if Hs or Js: acteurs(Hs, Js)
         for n in L:
             if plan(n / FPS)[0] in ('G2', 'T'): continue
-            a = time.time(); image(n); c.seed = n; f = fich(n); r.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True)
+            a = time.time(); image(n); c.seed = n
+            if os.environ.get('SEULS') and not CA.get('drop'): continue
+            f = fich(n); r.filepath = f + '.tmp.png'; bpy.ops.render.render(write_still=True)
             if SURV: grain(f + '.tmp.png', n)
             os.replace(f + '.tmp.png', f); print('IMG', n, plan(n / FPS)[0], round(time.time() - a, 1), flush=True)
         [os.remove(f'{TMP}/{q}_{n:05d}.json') for q, X in (('H', Hs), ('J', Js)) for n in X]

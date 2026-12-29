@@ -8,7 +8,7 @@ BAS = 1560
 T = [('n', .10, 1.80, BAS, 'Au Maroc, si une femme/*trop belle*'), ('n', 1.80, 2.56, BAS, 't’appelle la nuit…'), ('n', 2.58, 3.55, BAS, 'regarde *ses pieds* !'), ('p', 3.70, 5.15, 1660, 'Viens…/*approche…*'),
  ('p', 7.95, 9.28, 1660, 'Va chez *le pédicure*/d’abord,'), ('p', 9.30, 10.25, 1660, '*sale b¤t¤rde*.'), ('n', 10.40, 11.40, BAS, '*Aïcha Kandicha.*'), ('n', 11.42, 12.96, BAS, 'Elle attire les hommes/*au bord de l’eau…*'), ('n', 12.98, 14.18, BAS, 'et personne/*les revoit* !'),
  ('p', 14.25, 15.95, 1660, 'Avec cette *haleine*,/tu m’étonnes.'), ('p', 17.78, 19.26, 1660, '{\\fs112}*REGARDE-MOI !*'), ('p', 19.50, 21.4, 1660, 'Non merci,/j’ai *déjà mangé*.'), ('p', 23.20, 24.30, 1660, '{\\fs112}*HII-HII !*'),
- ('p', 26.55, 27.95, 1660, 'Marche lunaire !/*GETSUMEN HOKŌ !*'), ('n', 28.30, 29.80, BAS, 'Il recule…/*SUR L’EAU !*'), ('p', 33.85, 35.35, 1660, 'Descends de là,/*c¤¤¤ard*.'), ('p', 35.50, 37.06, 1660, 'Et toi,/*sale F.D.P…*'), ('p', 37.08, 38.18, 1660, 'tu vas prendre/*le bain*.'),
+ ('p', 26.55, 27.95, 1660, 'Marche lunaire !/*GETSUMEN HOKO !*'), ('n', 28.30, 29.80, BAS, 'Il recule…/*SUR L’EAU !*'), ('p', 33.85, 35.35, 1660, 'Descends de là,/*c¤¤¤ard*.'), ('p', 35.50, 37.06, 1660, 'Et toi,/*sale F.D.P…*'), ('p', 37.08, 38.18, 1660, 'tu vas prendre/*le bain*.'),
  ('p', 39.45, 40.95, 1660, 'Croissant de lune !/*MIKAZUKI GERI !*'), ('p', 45.75, 47.20, 1660, 'C’est quoi, *le monstre*/de ton pays ?'), ('p', 47.22, 47.90, 1660, '*J’arrive.*'), ('p', 47.95, 49.30, 1660, 'Viens…/*approche…*')]
 h = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'
 FS, PAS = 84, 68   # taille, écart entre les deux lignes (serré)

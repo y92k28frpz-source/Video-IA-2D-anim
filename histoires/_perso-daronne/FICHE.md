@@ -1,0 +1,8 @@
+# La Daronne
+Mère de famille épuisée qui n'a peur de rien et engueule les démons comme ses gosses. Robe d'intérieur fuchsia, foulard turquoise noué, mèche blanche, créoles, mules à pompon.
+- Pouvoir : elle compte jusqu'à trois. « UN… DEUX… DEUX ET DEMI… » Personne n'a jamais vu le TROIS (ne jamais le montrer).
+- Déclencheur : on abîme sa boîte à couvercle orange (« Mon Tupperware »).
+- Armes : la louche géante, le cabas à carreaux sans fond.
+- Phrases : « Et c'est qui qui nettoie ? », « J'suis pas ta copine. », « Et tu me ramènes la boîte ! »
+- Moteur : `engine3d/zk3d_daronne.js` (daronne, cabas, tupper) ; `doigts: 1 | 2` lève les doigts pour compter.
+- Hook : le monstre dans la première image + une phrase absurde. Narrateur = un pote dans les tribunes. Couleurs chaudes, un plan toutes les 2 à 3 s, question facile à la fin.

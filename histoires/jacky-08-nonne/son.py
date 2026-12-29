@@ -153,7 +153,7 @@ ambiance(19.75, 25.70, lambda d: piece_(d) * .5); battement(20.3, .45); battemen
 goutte(22.18, .8); pose(boum(240, .08, 30), 22.18, .5); [os_(a, .22) for a in (22.55, 23.0)]; H('06h', 23.25, 1.5, 15)
 [os_(a, .5) for a in (24.35, 24.62, 24.95, 25.12, 25.25)]; crisse(24.5, .7, .07); souffles(24.35, 25.2, .16); tissu(25.0, .6, .22); chuchot(24.9, 25.5, .16)
 # --- « REGARDE-MOI ! »
-pose(br(.03, 1500, 9000), 25.80, 1.3); fouet(25.86, 1., .3); cogne(25.82, 30, 2.6); hurlement(25.80, 1.6, .55); chair_(25.84, .5, .7); dire(voix('07a'), 25.95, 1.7, 11); [couine(26.06 + .06 * q, .09, .06, 500, 900) for q in range(6)]; ambiance(25.8, 29.7, nef)
+pose(br(.03, 1500, 9000), 25.80, 1.3); fouet(25.86, 1., .3); cogne(25.82, 30, 2.6); hurlement(25.80, 1.6, .34); chair_(25.84, .5, .5); dire(voix('07a'), 25.95, 2.3, 15); [couine(26.06 + .06 * q, .09, .06, 500, 900) for q in range(6)]; ambiance(25.8, 29.7, nef)
 H('08h', 27.50, 1.5, 15); [os_(a, .22) for a in (28.1, 28.9)]; souffles(27.6, 29.0, .06)
 # --- L'ESQUIVE
 hurlement(29.72, .7, .14); [fouet(a, .6, .3) for a in (29.82, 30.95, 31.25, 31.5, 31.9, 32.1, 32.4)]; pose(rev(voix('crj'), 1.2, .22), 29.95, 1.15); [pose(br(.35, 500, 3000) * np.sin(np.pi * u(.35) / .35) ** 2, a, .20) for a in (30.3, 30.75, 31.2)]; [os_(a, .35) for a in (31.5, 31.9, 32.4)]; frappe(32.5, 60, .8)
@@ -179,7 +179,7 @@ ambiance(54.3, 61.1, nef); grince(54.6, .8, .16); tissu(54.65, .7, .2); pose(bou
 chuchot(59.0, 60.4, .22); souffles(59.0, 60.2, .18, 1.2); [os_(a, .5) for a in (59.4, 59.62, 59.9, 60.15, 60.3)]; tissu(59.4, .9, .28); battement(59.2, .8); battement(59.9, .9)
 pose(br(.03, 1500, 9000), 60.56, 1.4); cogne(60.56, 30, 2.6); hurlement(60.55, .50, .5); chair_(60.58, .4, .6); cran(61.05, 1.); cogne(61.05, 32, 1.6)
 GARDE, M = M, np.zeros_like(M)      # grands sursauts : au-dessus de tout, jamais baissés par la voix
-pose(br(.05, 900, 12000) * np.exp(-u(.05) * 40), 25.80, .5); hurlement(25.80, 1.0, .30); pose(boum(34, .9, 5), 25.80, .6); pose(boum(36, .8, 5), .86, .35); hurlement(15.72, .4, .12); pose(boum(30, 1.2, 4), 46.62, .5); pose(boum(36, .8, 5), 58.06, .4); hurlement(60.55, .5, .28)
+pose(br(.05, 900, 12000) * np.exp(-u(.05) * 40), 25.80, .5); hurlement(25.80, .38, .34); pose(boum(34, .9, 5), 25.80, .6); pose(boum(36, .8, 5), .86, .35); hurlement(15.72, .4, .12); pose(boum(30, 1.2, 4), 46.62, .5); pose(boum(36, .8, 5), 58.06, .4); hurlement(60.55, .5, .28)
 SUR, M = M, GARDE
 M = np.tanh(M * 1.05); B = mixe(M, V, K); B = B + SUR; X = limite((B + V) * 1.35); X[-3000:] *= np.linspace(1, 0, 3000)
 if len(sys.argv) > 2: np.save(sys.argv[2], np.stack([B, V, K])[:, ::4].astype(np.float32))

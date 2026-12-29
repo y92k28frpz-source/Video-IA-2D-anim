@@ -14,13 +14,27 @@ def titre(t):      # noir, puis « 23H59 » en rouge sourd qui s'allume mal, et 
         for c, l in zip(s, w): d.text((x_, 1080), c, tuple(int(v * g) for v in (222, 224, 230)), F2, anchor='lm'); x_ += l
         im = im.resize((int(W * z), int(H * z)), 3).crop(((int(W * z) - W) // 2, (int(H * z) - H) // 2, (int(W * z) - W) // 2 + W, (int(H * z) - H) // 2 + H))
     return im
+import glob; HO = {}; [HO.update({int(a): b for a, b in json.load(open(f)).items()}) for f in glob.glob('build/cadre/*.json')]; ZO = {}
+def coef(n, z=1.):      # caméra adoucie (cadre.py) : transformation sortie → image calculée, en pixels 1080×1920
+    h = HO[n]; e = lambda p: (p[0] * H + W / 2, p[1] * H + H / 2); A = []; b = []
+    for p, q in zip(h['calme'], h['reel']):
+        (u, v), (x_, y_) = e([c * z for c in p]), e(q); A += [[u, v, 1, 0, 0, 0, -u * x_, -v * x_], [0, 0, 0, u, v, 1, -u * y_, -v * y_]]; b += [x_, y_]
+    return np.linalg.solve(np.array(A), np.array(b))
+def bords(c): return [((c[0] * u + c[1] * v + c[2]) / (c[6] * u + c[7] * v + 1), (c[3] * u + c[4] * v + c[5]) / (c[6] * u + c[7] * v + 1)) for u, v in ((0, 0), (W, 0), (W, H), (0, H))]
+def zoom(n):            # un seul agrandissement par plan : juste assez pour ne jamais voir le bord
+    i = max(i for i, (_, a) in enumerate(PP) if a <= n / 24 + 1e-6)
+    if i not in ZO:
+        a = PP[i][1]; f = PP[i + 1][1] if i + 1 < len(PP) else FIN; z = 1.; L = [m for m in HO if a <= m / 24 + 1e-6 < f]
+        while z < 1.12 and any(not (0 <= x_ <= W and 0 <= y_ <= H) for m in L for x_, y_ in bords(coef(m, z))): z += .004
+        ZO[i] = z
+    return ZO[i]
 def image(n):
     t = n / 24
     if deb['G2'] <= t < deb['G3']: return Image.new('RGB', (W, H), tuple(int(v * (1 - cl((t - deb['G2'] - .12) / .45)) ** 1.6) for v in (244, 249, 255)))
     if t >= deb['T']: return titre(t)
     f = f'{D}/f{n:05d}.png'
     if PAS > 1 and not os.path.exists(f): return None
-    return Image.open(f).convert('RGB').resize((W, H), 1)
+    im = Image.open(f).convert('RGB').resize((W, H), 1); return im.transform((W, H), Image.PERSPECTIVE, tuple(coef(n, zoom(n))), Image.BICUBIC).filter(ImageFilter.UnsharpMask(1.8, 55, 1)) if n in HO else im
 def finit(im, n):
     t = n / 24; X = np.asarray(im, np.float32) / 255; p = im.resize((W // 4, H // 4), 5); q = np.asarray(p, np.float32) / 255; l = q.max(2, keepdims=True); q = q * np.clip((l - .55) / .4, 0, 1); q8 = Image.fromarray((q * 255).astype(np.uint8)); B = sum(np.asarray(q8.filter(ImageFilter.GaussianBlur(s)).resize((W, H), 2), np.float32) / 255 * g for s, g in ((4, .22), (14, .22), (46, .26)))
     f = .55 if 73.4 < t < 81.7 else 1.; X = 1 - (1 - X) * (1 - np.clip(B * f, 0, 1)); s = 2 if t < 62 else 3                              # halo + frange

@@ -1,0 +1,7 @@
+# python miniature.py SORTIE.png : le jnoun en grand, Hasni en bas qui ne l'a pas vu, titre
+import sys; S_=sys.argv[1]; sys.argv=['x','build/f','o','a']; exec(open('fini.py').read().split("if __name__")[0])
+def fr(n): return Image.open(f'build/f/f{n:05d}.png').convert('RGB')
+J_ = fr(1262).resize((W, H), 1); a = np.asarray(J_, np.float32) / 255; a = np.clip(a * 1.18, 0, 1) ** .86; im = Image.fromarray((a * 255).astype(np.uint8)); f = np.asarray(Image.fromarray(finit(im, 1262)), np.float32)
+f *= (1 - .88 * np.clip((y - 1180) / 420, 0, 1))[..., None]; im = Image.fromarray(f.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); P = 'police/Montserrat-800-normal.ttf'
+g = Image.new('RGB', (W, H)); e = ImageDraw.Draw(g); F1 = ImageFont.truetype(P, 292); e.text((W / 2, 1390), '23H59', (200, 8, 8), F1, anchor='mm'); g = g.filter(ImageFilter.GaussianBlur(34)); im = Image.fromarray(np.clip(np.asarray(im, np.int16) + np.asarray(g, np.int16), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+d.text((W / 2, 1390), '23H59', (255, 38, 32), F1, anchor='mm', stroke_width=5, stroke_fill=(20, 0, 2)); d.text((W / 2, 1572), 'NE RÉPONDS PAS', (255, 255, 255), ImageFont.truetype(P, 100), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0)); F3 = ImageFont.truetype(P, 50); t_ = 'CHEB HASNI ★'.replace(' ★', ''); w = d.textlength(t_, F3); d.rounded_rectangle((W / 2 - w / 2 - 34, 1668, W / 2 + w / 2 + 34, 1752), 16, fill=(255, 214, 92)); d.text((W / 2, 1709), t_, (24, 12, 8), F3, anchor='mm'); im.save(S_)

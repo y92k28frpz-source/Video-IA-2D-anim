@@ -168,13 +168,13 @@ crisse(22.1, .5, .06); [ongle(a, .28, 1.2) for a in (22.10, 22.30, 22.55, 22.72,
 pose(br(.03, 1500, 9000), 24.60, 1.3); fouet(24.66, 1., .3); cogne(24.62, 30, 2.6); hurlement(24.60, 1.5, .24); dire(voix('05a'), 24.80, 2.3, 15); ambiance(24.6, 28.5, quai)
 H('06h', 26.50, 1.5, 15); souffles(26.6, 28.0, .06); [os_(a, .2) for a in (27.2, 28.1)]
 # --- L'ESQUIVE
-hurlement(28.48, .6, .14); [griffe_(a, .55) for a in (28.92, 29.36, 29.78, 30.54, 31.18)]; pose(rev(voix('crj'), 1.2, .22), 28.70, 1.15); [pose(br(.35, 500, 3000) * np.sin(np.pi * u(.35) / .35) ** 2, a, .20) for a in (29.0, 29.5, 30.0)]; [ongle(a, .8) for a in (29.4, 29.8, 30.76, 31.42)]; hurlement(30.9, .5, .08)
+hurlement(28.48, .6, .14); [(fouet(a, 1.0, .30), tissu(a + .05, .35, .22)) for a in (28.97, 29.63)]; fouet(30.62, .7, .7); tissu(30.55, .7, .30); [pas_(a, .40) for a in (30.58, 31.52)]; frappe(31.36, 70, .55); [ongle(31.36 + .05 * q, .9, 1. + .1 * q) for q in range(4)]; crisse(31.38, .22, .10); tissu(31.4, .4, .2); pose(rev(voix('crj'), 1.2, .22), 28.70, 1.15); [pose(br(.35, 500, 3000) * np.sin(np.pi * u(.35) / .35) ** 2, a, .20) for a in (29.0, 29.5, 30.0)]; hurlement(30.9, .5, .08)
 # --- KAGENUI
 H('07j', 32.10, 1.6, 12); cogne(31.95, 38, 1.2); eclairs(31.8, 33.2, 12, .16); aura_(31.7, 33.3, .10); montee(32.6, .66, .24, 90, 900)
 cogne(33.32, 40, 1.4); [couture(33.38 + .075 * q, .55) for q in range(9)]; [note_(33.38 + .075 * q, (74, 77, 81, 82, 86, 89, 93, 94, 98)[q], .09) for q in range(9)]; N_('08n', 33.40, 1.45); hurlement(33.8, 1.2, .14); [chaine_(a, 4, .16) for a in (33.9, 34.3, 34.7)]; [ongle(a, .3) for a in (34.2, 34.45, 34.8)]
 [couture(35.08 + .03 * q, .5) for q in range(6)]; frappe(35.10, 55, 1.2); hurlement(35.08, .3, .14)
 # --- LA CHAUSSURE
-fouet(35.80, .8, .3); griffe_(35.94, 1.); crisse(35.92, .45, .26); eclairs(35.95, 36.4, 6, .16); poing_(35.95, .6); battement(36.5, .7)
+fouet(35.80, .8, .3); griffe_(35.94, 1.); crisse(35.92, .45, .26); poing_(35.95, .6); battement(36.5, .7)
 H('09h', 37.10, 1.5, 15); battement(37.9, .7); battement(38.7, .8); battement(39.5, .9); course(37.1, 40.2, .24, .10, .30)
 # --- ELLE SAUTE (silence, puis montée)
 hurlement(40.42, .5, .20); fouet(40.62, 1., .4); tissu(40.5, .5, .3); frappe(41.02, 70, .7); debris(41.05, 5, .25); battement(41.35, 1.); battement(41.62, .7)

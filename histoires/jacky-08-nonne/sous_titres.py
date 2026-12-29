@@ -8,7 +8,7 @@ BAS = 1560
 T = [('n', .12, 1.62, BAS, 'Quand la dernière/bougie *s’éteint*…'), ('n', 1.64, 3.0, BAS, 'elle soulève/*son voile* !'), ('p', 3.12, 4.38, 1660, 'Recule,/*gros f¤¤n*.'), ('p', 4.40, 5.36, 1660, 'Tu me fais/de *l’ombre*.'),
  ('n', 5.5, 7.20, BAS, 'Ce couvent est *vide*/depuis *cent ans*.'), ('n', 7.22, 8.95, BAS, 'Mais chaque nuit,/*la cloche sonne*.'), ('p', 9.05, 9.90, 1660, 'Y en a qui/*dorment*,'), ('p', 9.92, 10.95, 1660, '*sale b¤tard* !'),
  ('n', 12.75, 13.78, BAS, 'Elle n’a *pas*/*de pieds*.'), ('n', 13.80, 15.3, BAS, 'Et elle avance/*dans le noir* !'), ('p', 23.25, 24.25, 1660, 'Ah. T’es *là*.'),
- ('p', 25.95, 27.42, 1660, '*REGARDE-MOI !*'), ('p', 27.50, 28.72, 1660, 'Quelle/*sale gueule* !'), ('p', 28.74, 29.72, 1660, 'Je préférais/*avant*.'), ('p', 29.95, 31.0, 1660, '{\\fs112}*HII-HII !*'),
+ ('p', 25.95, 27.42, 1660, '*REGARDE-MOI !*'), ('p', 27.50, 28.72, 1660, 'Quelle/*sale g¤¤¤le* !'), ('p', 28.74, 29.72, 1660, 'Je préférais/*avant*.'), ('p', 29.95, 31.0, 1660, '{\\fs112}*HII-HII !*'),
  ('p', 33.40, 34.66, 1660, 'Clair de lune !/*TSUKIAKARI !*'), ('n', 34.80, 36.85, BAS, 'Il rallume le couloir/*avec la lune* !'),
  ('p', 38.90, 39.62, 1660, 'Mon *gant* !'), ('p', 39.64, 40.62, 1660, '*Sale F.¤.¤.*'), ('p', 40.64, 41.78, 1660, 'Tu vas/*t’éteindre*.'), ('p', 43.60, 45.38, 1660, 'Chapeau géant !/*KYODAI BOSHI !*'),
  ('p', 50.90, 52.38, 1660, 'Merci. Vous l’avez/*enfermée* ?'), ('p', 52.45, 53.28, 1660, 'Elle est sous/*le chapeau*,'), ('p', 53.30, 54.28, 1660, 'cette *b¤tarde*.'),

@@ -38,3 +38,9 @@
 - DÉMON : Pardon madame.
 - DARONNE : Tiens, t'es tout maigre. Et tu me RAMÈNES la boîte !
 - NARRATEUR : Personne a jamais vu le TROIS. Et ta daronne, elle s'arrête à combien ? Dis-le en commentaire !
+
+## Ajout : transformation et combat (46 → 63 s)
+- La Daronne : « Mode… DARONNE ! » — Narrateur : « Elle se TRANSFORME ! Neuf queues, frérot ! NEUF ! »
+- Démon : « Je vais te DÉTRUIRE ! » — Narrateur : « Il envoie tout ! Et elle, elle esquive tout ! »
+- La Daronne : « C'est tout ? » — Narrateur : « Oh la vitesse ! Il la voit même plus ! »
+- La Daronne : « La CLAQUETTE… TOURNANTE ! »

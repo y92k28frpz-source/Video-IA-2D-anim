@@ -11,7 +11,7 @@
 - NARRATEUR : Sauf ça.
 - LA DARONNE : J'ai dit minuit. PAS minuit une !
 - LE GARDIEN : Personne ne revient de deux mille vingt-sept !
-- LA DARONNE : [strong Algerian accent, blasé, complaining] J'y suis restée deux minutes. Tout a DÉJÀ augmenté.
+- LA DARONNE : J'y suis restée deux minutes. Tout a DÉJÀ augmenté.
 - LE GARDIEN : Je garde les âmes depuis MILLE ANS !
 - LA DARONNE : Mille ans… et toujours pas marié ?
 - NARRATEUR : Oh non… il a marché dans le couscous.

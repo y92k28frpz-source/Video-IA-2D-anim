@@ -38,8 +38,22 @@ const REELLE = `
         col *= 1. - uAo * smoothstep(.32, 0., vPm.y); col += uEm * .8 + totalEmissiveRadiance;
         float ds = max(0., dc - uBrumeZ * .7); col = mix(uBrume, col, exp(-ds * uBrumeD * (.75 + .6 * nR(vPm * .55 + 3.)))); outgoingLight = col; }
       `;
+// --- rendu « ENCRE » (peinture(W, { encre: 1 })) : film d'animation sombre ; ombre coupée net, demi-ton, lampe en deux tons, liseré froid très fin, noirs profonds, contours à l'encre
+const ENCRE = `
+      { vec3 al = max(diffuseColor.rgb, vec3(.0015)); { float gl = dot(al, vec3(.3, .56, .14)); al = mix(al, vec3(gl), .20) * .92; } vec3 N = inverseTransformDirection(normalize(normal), viewMatrix), Vv = normalize(cameraPosition - vPm);
+        vec3 q = vPo * uE; float br = texture2D(tBr, q.xy + q.z * .37).g * .6 + texture2D(tBr, q.zy * 1.7 + q.x * .23).g * .4, tx = min(1., uT * 3. + .25);
+        float l = dot(reflectedLight.directDiffuse / max(diffuseColor.rgb, vec3(.0015)), vec3(.3333)) * 3.1416 + (br - .5) * .10 * tx, k = smoothstep(uS - .012, uS + .030, l), k2 = smoothstep(.70, .76, l);
+        float nv = max(0., dot(N, Vv)), haut = N.y * .5 + .5; vec3 col = al * uOmb * uOm * mix(.30, .62, smoothstep(.1, .9, haut)) * mix(.62, 1., smoothstep(0., .5, nv));
+        col += al * uCle * k * uK * (.66 + .30 * k2);
+        vec3 dl = uLampe - vPm; float d2 = dot(dl, dl); vec3 Ld = normalize(dl); float nl = dot(N, Ld) + (br - .5) * .10 * tx, at = uLampeI * uLa / (.45 + d2 * .85); col += al * uLampeC * at * (.95 * smoothstep(.02, .07, nl) + .55 * smoothstep(.52, .58, nl));
+        col += al * vec3(1., .30, .14) * uEc * uLampeC * at * smoothstep(-.10, .03, nl) * smoothstep(.16, .04, nl) * .8;
+        float sp = dot(N, normalize(Ld + Vv)); col += uLampeC * at * clamp(uLu, 0., 1.) * smoothstep(.955, .968, sp) * .55; float sk = dot(N, normalize(normalize(vec3(.35, .75, .45)) + Vv)); col += uCle * k * clamp(uLu, 0., 1.) * smoothstep(.965, .975, sk) * .40;
+        float ar = 1. - nv, w = .70 - .10 * clamp(uR, 0., 1.4); col += uLuneC * min(uR, 1.2) * smoothstep(w, w + .05, ar) * smoothstep(-.10, .22, dot(N, normalize(uLune + vec3(0., .25, 0.)))) * (.16 + al * 1.1);
+        col *= 1. + (br - .5) * .22 * tx; col *= 1. - uAo * smoothstep(.32, 0., vPm.y); col += uEm + totalEmissiveRadiance;
+        float ds = max(0., length(cameraPosition - vPm) - uBrumeZ); col = mix(uBrume, col, exp(-ds * uBrumeD)); outgoingLight = col; }
+      `;
 export function peinture(W, o = {}) {
-  const C = c => new THREE.Color(c), U = { tBr: { value: pinceau() }, uCle: { value: C(o.cle || '#fff1e2') }, uOmb: { value: C(o.ombre || '#5a68b8') }, uLampe: { value: V(1, 1.6, 0) }, uLampeC: { value: C(o.lampe || '#ff9a3c') }, uLampeI: { value: o.lampeI ?? 1 }, uLune: { value: V(0, .45, -1).normalize() }, uLuneC: { value: C(o.lune || '#a9d2ff') }, uBrume: { value: C(o.brume || '#2a5f9e') }, uBrumeD: { value: o.brumeD ?? .03 }, uBrumeZ: { value: o.brumeZ ?? 6 }, uDo: { value: o.doux ?? .045 }, tGo: { value: gobo() }, uGv: { value: new THREE.Vector2() }, uVie: { value: 1 }, uSol: { value: o.solMouille ?? 0 }, uEp2: { value: o.epaule ?? 0 } }; const REEL = !!o.reel;
+  const C = c => new THREE.Color(c), U = { tBr: { value: pinceau() }, uCle: { value: C(o.cle || '#fff1e2') }, uOmb: { value: C(o.ombre || '#5a68b8') }, uLampe: { value: V(1, 1.6, 0) }, uLampeC: { value: C(o.lampe || '#ff9a3c') }, uLampeI: { value: o.lampeI ?? 1 }, uLune: { value: V(0, .45, -1).normalize() }, uLuneC: { value: C(o.lune || '#a9d2ff') }, uBrume: { value: C(o.brume || '#2a5f9e') }, uBrumeD: { value: o.brumeD ?? .03 }, uBrumeZ: { value: o.brumeZ ?? 6 }, uDo: { value: o.doux ?? .045 }, tGo: { value: gobo() }, uGv: { value: new THREE.Vector2() }, uVie: { value: 1 }, uSol: { value: o.solMouille ?? 0 }, uEp2: { value: o.epaule ?? 0 } }; const REEL = !!o.reel, ENC = !!o.encre;
   const sol = new THREE.DirectionalLight('#ffffff', 1); sol.castShadow = true; sol.shadow.mapSize.set(o.ombres || 2048, o.ombres || 2048); sol.shadow.bias = -.0006; sol.shadow.normalBias = .012; sol.shadow.radius = 3; Object.assign(sol.shadow.camera, { left: -1.6, right: 1.6, top: 1.9, bottom: -1.6, near: .5, far: 12 }); W.scene.add(sol, sol.target);
   const mats = [];
   function mat(p = {}) {
@@ -48,7 +62,7 @@ export function peinture(W, o = {}) {
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, L);
       sh.vertexShader = 'varying vec3 vPm, vPo;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vPm = (modelMatrix * vec4(transformed, 1.)).xyz; vPo = ' + (p.uvBr ? 'vec3(uv * vec2(2., 1.), 0.)' : 'position') + ';');
       sh.fragmentShader = (REEL ? BRUIT : '') + 'varying vec3 vPm, vPo; uniform sampler2D tBr, tGo; uniform float uGo; uniform vec2 uGv; uniform vec3 uCle, uOmb, uLampe, uLampeC, uLune, uLuneC, uBrume, uEm, uOm; uniform float uVie, uGr, uDd, uAo, uEc, uDo, uLu, uK, uR, uT, uE, uLa, uS, uLampeI, uBrumeD, uBrumeZ;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-${REEL ? REELLE : ''}${REEL ? '#if 0' : '#if 1'}
+${REEL ? REELLE : ENC ? ENCRE : ''}${REEL || ENC ? '#if 0' : '#if 1'}
       { vec3 al = max(diffuseColor.rgb, vec3(.0015)); { float gl = dot(al, vec3(.3, .56, .14)); al = mix(al, (vec3(gl) * .72 + .05) * vec3(.93, .95, 1.10), uGr * (1. - uVie)); } vec3 N = inverseTransformDirection(normalize(normal), viewMatrix), Vv = normalize(cameraPosition - vPm);
         vec3 q = vPo * uE; float br = texture2D(tBr, q.xy + q.z * .37).g * .6 + texture2D(tBr, q.zy * 1.7 + q.x * .23).g * .4;
         float l = dot(reflectedLight.directDiffuse / al, vec3(.3333)) * 3.1416 + (br - .5) * .16 * step(.001, uT), k = smoothstep(uS - uDo * uDd, uS + uDo * 1.6 * uDd, l);
@@ -62,8 +76,8 @@ ${REEL ? REELLE : ''}${REEL ? '#if 0' : '#if 1'}
         outgoingLight = col; }
       #endif
       #include <opaque_fragment>`); };
-    m.customProgramCacheKey = () => 'peint' + (p.uvBr ? 1 : 0) + (REEL ? 'R' : ''); return m; }
-  const matT = (ep, c) => { const m = new THREE.MeshBasicMaterial({ color: c || '#0a0a1c', side: THREE.BackSide, visible: !REEL }); m.onBeforeCompile = sh => { sh.uniforms.uEp = { value: ep }; sh.vertexShader = 'uniform float uEp;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n { vec3 ne = normalize(normalMatrix * normal); float d = clamp(-mvPosition.z, .4, 8.); mvPosition.xyz += ne * uEp * (.15 + d * .55); gl_Position = projectionMatrix * mvPosition; }'); }; m.customProgramCacheKey = () => 'traitP'; return m; };
+    m.customProgramCacheKey = () => 'peint' + (p.uvBr ? 1 : 0) + (REEL ? 'R' : ENC ? 'E' : ''); return m; }
+  const matT = (ep, c) => { const m = new THREE.MeshBasicMaterial({ color: c || (ENC ? '#04050c' : '#0a0a1c'), side: THREE.BackSide, visible: !REEL }); m.onBeforeCompile = sh => { sh.uniforms.uEp = { value: ep }; sh.vertexShader = 'uniform float uEp;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n { vec3 ne = normalize(normalMatrix * normal); float d = clamp(-mvPosition.z, .4, 8.); mvPosition.xyz += ne * uEp * (.15 + d * .55); gl_Position = projectionMatrix * mvPosition; }'); }; m.customProgramCacheKey = () => 'traitP'; return m; };
   const tm = {}; const trait = (x, ep = .0032, c) => { ep *= o.trait2 ?? 1; const k = ep + (c || ''), t = new THREE.Mesh(x.geometry, tm[k] ||= matT(ep, c)); t.frustumCulled = x.frustumCulled; x.add(t); return x; };
   const mesh = (geo, m, par, o = {}) => { const x = new THREE.Mesh(geo, m); x.castShadow = o.ombre !== false; x.receiveShadow = o.recoit !== false; if (o.pos) x.position.set(...o.pos); if (o.rot) x.rotation.set(...o.rot); if (o.ech) x.scale.set(...[o.ech].flat().length === 3 ? o.ech : [o.ech, o.ech, o.ech]); if (o.trait) trait(x, o.trait, o.tc); (par || W.scene).add(x); return x; };
   return { U, reel: REEL, sol, mat, trait, mesh, cle(dir, c = [0, .6, 0]) { sol.target.position.set(...c); sol.position.set(c[0] + dir[0] * 5, c[1] + dir[1] * 5, c[2] + dir[2] * 5); sol.target.updateMatrixWorld(); } };

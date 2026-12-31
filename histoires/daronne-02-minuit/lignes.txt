@@ -1,0 +1,27 @@
+n1|MBIQRZjHPU6xEjGuB3b8|[shouting, urgent, hyped] Ce gosse a dix secondes pour quitter deux mille vingt-six… sinon il y reste pour TOUJOURS !|1.14|fr
+p1|Yx2a8qp2EqI9c5i8MzBo|[screaming, terrified little boy] MAMAAAAAN !|1.0|fr
+n2|MBIQRZjHPU6xEjGuB3b8|[fast, hyped] À minuit, tout le monde passe la porte. Lui ? Il finissait sa partie !|1.16|fr
+n3|MBIQRZjHPU6xEjGuB3b8|[ominous, whispering loud] Et ceux qui restent… c'est LUI qui les garde.|1.10|fr
+j1|vfaqCOvlrKi4Zp7C2IAm|[menacing, slow] Trop tard. Tu es à MOI !|1.05|fr
+n4|MBIQRZjHPU6xEjGuB3b8|[shouting, shocked] Il a arrêté le TEMPS ! Plus RIEN ne bouge !|1.16|fr
+n5|MBIQRZjHPU6xEjGuB3b8|[deadpan, amused] Sauf ça.|1.05|fr
+d1|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, annoyed, scolding] J'ai dit minuit. PAS minuit une !|1.05|fr
+j2|vfaqCOvlrKi4Zp7C2IAm|[furious, shouting] Personne ne revient de deux mille vingt-sept !|1.12|fr
+d2|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, blasé, complaining] J'y suis restée deux minutes. Tout a DÉJÀ augmenté.|1.08|fr
+j3|vfaqCOvlrKi4Zp7C2IAm|[proud, booming] Je garde les âmes depuis MILLE ANS !|1.12|fr
+d3|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, judging, mocking] Mille ans… et toujours pas marié ?|1.05|fr
+n6|MBIQRZjHPU6xEjGuB3b8|[whispering, horrified] Oh non… il a marché dans le couscous.|1.10|fr
+d4|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, cold, low, furious] Six heures… de cuisson.|1.0|fr
+n7|MBIQRZjHPU6xEjGuB3b8|[shouting, hyped, excited] MODE DARONNE ! Les neuf queues sont de SORTIE !|1.16|fr
+j4|vfaqCOvlrKi4Zp7C2IAm|[panicked, shouting] Je rembobine le temps !|1.12|fr
+d5|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, calm, amused] Rembobine. Je te la remets.|1.05|fr
+n8|MBIQRZjHPU6xEjGuB3b8|[shouting, laughing, hyped] Il rembobine… et il se la REPREND ! Encore ! ENCORE !|1.18|fr
+d6|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, threatening] Tu veux jouer avec l'heure ?|1.05|fr
+j5|vfaqCOvlrKi4Zp7C2IAm|[terrified, begging] Non, madame… pas le TROIS !|1.12|fr
+d7|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting, furious] TROIS !|1.0|fr
+d8|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting, furious] DEUX !|1.0|fr
+d9|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting, furious] UN !|1.0|fr
+d10|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, screaming, furious] AU LIT !|1.0|fr
+j6|vfaqCOvlrKi4Zp7C2IAm|[small, sad, polite voice] Bonne année, madame.|1.05|fr
+d11|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, strict, dry] Recommence. Y a des grumeaux.|1.05|fr
+n9|MBIQRZjHPU6xEjGuB3b8|[hyped, friendly] Et toi, t'as laissé QUI en deux mille vingt-six ? Dis-le en commentaire !|1.16|fr

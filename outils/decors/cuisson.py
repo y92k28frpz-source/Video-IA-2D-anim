@@ -16,7 +16,7 @@ def tout(nom, LUM, CACHE=None, ETEINT=(), fr=None, echs=None):
         if ch and n not in ch or '--glb' in A: continue
         fin_ = S + (f"{n}_{(g['etats'] if g['etats'] is not None else list(LUM))[-1]}.webp" if g['etats'] != [] else f'{n}_nor.webp')
         if os.path.exists(fin_) and not ch: continue
-        r = g['res'] // div; branche('col'); col = cuire(g, 'col', r, 4); branche('rug'); ru = cuire(g, 'rug', r // 2, 2); branche('met'); me = cuire(g, 'met', r // 2, 1); branche('emi'); em = cuire(g, 'emi', r, 2) if any(TOUT[m.name].e is not None for m in g['o'].data.materials) else None; branche('lum'); no = cuire(g, 'nor', r, 2, 'NORMAL'); et = g['etats'] if g['etats'] is not None else list(LUM)
+        r = g['res'] // div; g['o'].hide_render = False; branche('col'); col = cuire(g, 'col', r, 4); branche('rug'); ru = cuire(g, 'rug', r // 2, 2); branche('met'); me = cuire(g, 'met', r // 2, 1); branche('emi'); em = cuire(g, 'emi', r, 2) if any(TOUT[m.name].e is not None for m in g['o'].data.materials) else None; branche('lum'); no = cuire(g, 'nor', r, 2, 'NORMAL'); et = g['etats'] if g['etats'] is not None else list(LUM)
         enr(lin2s(col[..., :3]), S + f'{n}_col.webp', 90); enr(np.stack([np.zeros_like(ru[..., 0]), ru[..., 0], me[..., 0]], -1), S + f'{n}_orm.webp', 84); enr(no[..., :3], S + f'{n}_nor.webp', 88)
         if em is not None: enr(lin2s(np.clip(em[..., :3], 0, 1)), S + f'{n}_emi.webp', 90)
         rl = 2048 if r >= 4096 else 1024 if r >= 1024 else r; ns_ = ns if div > 1 else max(8, ns * 1024 * 1024 // (rl * rl) * (1 if rl == 1024 else 2)); k = r // rl; red = lambda a: a[..., :3].reshape(rl, k, rl, k, 3).mean((1, 3)) if k > 1 else a[..., :3]

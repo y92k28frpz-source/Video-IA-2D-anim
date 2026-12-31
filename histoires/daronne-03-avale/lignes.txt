@@ -1,0 +1,25 @@
+n1|MBIQRZjHPU6xEjGuB3b8|[shouting, urgent, hyped] Ce gosse a avalé un JNOUN… et sa daronne va descendre le CHERCHER !|1.14|fr
+d1|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, annoyed, ordering] Ouvre la bouche. PLUS grand.|1.05|fr
+n2|MBIQRZjHPU6xEjGuB3b8|[ominous, fast, whispering loud] À trois heures du matin, il a mangé un bonbon qui n'était PAS à lui.|1.16|fr
+d2|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, suspicious, scolding] T'as mangé quoi ?|1.05|fr
+p1|Yx2a8qp2EqI9c5i8MzBo|[little boy, lying, nervous, mouth full] Rien !|1.0|fr
+n3|MBIQRZjHPU6xEjGuB3b8|[shouting, shocked] Mauvaise réponse. Ce jnoun se nourrit de MENSONGES !|1.16|fr
+n4|MBIQRZjHPU6xEjGuB3b8|[shouting, hyped, excited] Elle est DEDANS !|1.14|fr
+d3|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, blasé then outraged] Des chips… des bonbons… et mes gâteaux pour les INVITÉS ?|1.08|fr
+n5|MBIQRZjHPU6xEjGuB3b8|[whispering, horrified] Oh non… elle a trouvé la salle des mensonges.|1.10|fr
+p2|Yx2a8qp2EqI9c5i8MzBo|[little boy, cheerful, lying] J'ai pas de devoirs !|1.05|fr
+p3|Yx2a8qp2EqI9c5i8MzBo|[little boy, whining, lying] C'est pas moi, c'est le chat !|1.05|fr
+d4|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, cold, deadpan] On n'a PAS de chat.|1.0|fr
+j1|vfaqCOvlrKi4Zp7C2IAm|[menacing, booming, proud] Chaque mensonge me rend PLUS GRAND !|1.12|fr
+d5|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting to someone far away] T'as fait tes devoirs ?|1.05|fr
+p4|Yx2a8qp2EqI9c5i8MzBo|[little boy, hesitating, nervous, lying] Euh… OUI !|1.0|fr
+n6|MBIQRZjHPU6xEjGuB3b8|[screaming, panicked] MAIS TAIS-TOI !|1.14|fr
+n7|MBIQRZjHPU6xEjGuB3b8|[shouting, hyped, excited] MODE DARONNE ! Les neuf queues !|1.16|fr
+d6|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, low, threatening] Mon fils. La vérité. MAINTENANT.|1.0|fr
+p5|Yx2a8qp2EqI9c5i8MzBo|[little boy, shouting, confessing, crying] C'est moi qui ai cassé la TÉLÉ !|1.05|fr
+j2|vfaqCOvlrKi4Zp7C2IAm|[terrified, panicked, shouting] Non… NON ! Je rétrécis !|1.12|fr
+d7|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, cold, low] Allez.|1.0|fr
+d8|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, screaming, furious] OUVRE LA BOUCHE !|1.0|fr
+p6|Yx2a8qp2EqI9c5i8MzBo|[little boy, relieved, sweet] Merci maman…|1.0|fr
+d9|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, very calm, dangerous] De rien. Tu m'as dit quoi… sur la télé ?|1.0|fr
+n8|MBIQRZjHPU6xEjGuB3b8|[hyped, friendly, laughing] Et toi, ta daronne trouverait QUEL mensonge ? Dis-le en commentaire !|1.16|fr

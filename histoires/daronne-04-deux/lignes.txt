@@ -1,0 +1,26 @@
+n1|MBIQRZjHPU6xEjGuB3b8|[ominous, urgent, loud] Regarde bien… cette femme, c'est PAS sa mère !|1.14|fr
+d1|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, cold, threatening, articulating] Lâche. Mon. FILS.|1.0|fr
+n2|MBIQRZjHPU6xEjGuB3b8|[shouting, shocked, hyped] Y a DEUX daronnes… et y en a une, c'est un JNOUN !|1.16|fr
+f1|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, calling from far away, shouting, cheerful] Mon fils ! Viens manger !|1.0|fr
+f2|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, whispering, scared, tense] Descends pas. Moi aussi, je l'ai entendue.|1.0|fr
+d2|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, suspicious, annoyed] Tu parles à QUI, là ?|1.05|fr
+n3|MBIQRZjHPU6xEjGuB3b8|[shouting, hyped, fast] Même visage ! Même robe de chambre ! Même CLAQUETTE !|1.16|fr
+d3|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting, outraged] C'est MOI, ta mère !|1.05|fr
+f3|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, shouting, outraged] C'est MOI, ta mère !|1.05|fr
+n4|MBIQRZjHPU6xEjGuB3b8|[ominous, tense, fast] Le petit a UNE question. S'il se trompe, il est mort !|1.16|fr
+p1|Yx2a8qp2EqI9c5i8MzBo|[little boy, shy, hesitating] Maman… on peut commander un burger ?|1.05|fr
+f4|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, extremely sweet, honeyed, smiling] Bien sûr, mon cœur !|1.0|fr
+d4|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, deadpan, blasé] Y a à manger à la maison.|1.05|fr
+p2|Yx2a8qp2EqI9c5i8MzBo|[little boy, shouting, pointing, excited] C'est ELLE, la vraie !|1.05|fr
+j1|vfaqCOvlrKi4Zp7C2IAm|[menacing, booming, proud] Je vole les visages depuis MILLE ANS !|1.14|fr
+d5|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, outraged, scolding] Et t'as choisi le mien un jour de LESSIVE ?|1.08|fr
+n5|MBIQRZjHPU6xEjGuB3b8|[shouting, panicked] Il copie TOUT ! Même ses pouvoirs !|1.16|fr
+n6|MBIQRZjHPU6xEjGuB3b8|[shouting, hyped, excited] MODE DARONNE ! Neuf queues… contre NEUF QUEUES !|1.16|fr
+j2|vfaqCOvlrKi4Zp7C2IAm|[menacing, laughing, shouting] Je connais TOUTES tes techniques !|1.14|fr
+d6|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, calm, dangerous] Ah ouais ? Et celle-là ?|1.0|fr
+n7|MBIQRZjHPU6xEjGuB3b8|[whispering, horrified] Oh non… le REGARD.|1.08|fr
+j3|vfaqCOvlrKi4Zp7C2IAm|[terrified, crying, begging] Pardon… pardon MAMAN !|1.1|fr
+d7|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, low then screaming, furious] Rends-moi… MA TÊTE !|1.0|fr
+p3|Yx2a8qp2EqI9c5i8MzBo|[little boy, shy, hopeful] Maman… et le burger ?|1.05|fr
+d8|OfGMGmhShO8iL9jCkXy8|[strong Algerian accent, deadpan, cold] Mange tes lentilles.|1.0|fr
+n8|MBIQRZjHPU6xEjGuB3b8|[hyped, friendly, laughing] Et toi, ta daronne dit QUELLE phrase, pour que tu saches que c'est la vraie ? Dis-le en commentaire !|1.2|fr
